@@ -1,147 +1,126 @@
 /* =============================================================================
-   DESIGN TOKENS — VSCode Dark Modern palette
+   DESIGN TOKENS — OpenCode-inspired warm monospace design system
    shared/tokens.css
 
    Three-tier hierarchy:
      1. Primitive tokens  — raw named values, no semantic meaning
-     2. Semantic tokens   — purpose-driven aliases of primitives
+     2. Semantic tokens   — purpose-driven aliases, theme-aware
      3. (Component tokens — defined per-component in components.css)
 
-   Usage:
-     Always reference semantic tokens in component/layout rules.
-     Never use primitive tokens directly in component CSS.
-     Never hardcode hex values outside this file.
+   Theme system:
+     - Default theme: dark  ([data-theme="dark"] on <html>, set by JS)
+     - Light theme:         ([data-theme="light"] on <html>)
+     - Use semantic tokens everywhere. Never hardcode hex outside this file.
+
+   Font:
+     Berkeley Mono is the sole typeface — monospace everywhere.
+     No Google Fonts. Font stack falls back gracefully.
    ============================================================================= */
 
 @layer tokens {
 
   /* ---------------------------------------------------------------------------
      TIER 1 — PRIMITIVE TOKENS
-     The full palette. Names describe the value, not the use.
+     Raw values. Names describe the value, not the use.
   --------------------------------------------------------------------------- */
   :root {
 
-    /* --- Color: Neutrals (VSCode Dark Modern canvas scale) --- */
-    --color-neutral-0:    #000000;
-    --color-neutral-50:   #0d0d0d;
-    --color-neutral-100:  #1e1e1e;   /* editor background */
-    --color-neutral-150:  #252526;   /* sidebar / panel background */
-    --color-neutral-200:  #2d2d2d;   /* toolbar background */
-    --color-neutral-250:  #333333;
-    --color-neutral-300:  #3c3c3c;   /* border */
-    --color-neutral-350:  #464646;
-    --color-neutral-400:  #4a4a4a;   /* border-light */
-    --color-neutral-450:  #555555;
-    --color-neutral-500:  #6a6a6a;   /* text-muted */
-    --color-neutral-550:  #858585;   /* text-dim */
-    --color-neutral-600:  #9e9e9e;
-    --color-neutral-700:  #c0c0c0;
-    --color-neutral-800:  #cccccc;
-    --color-neutral-850:  #d4d4d4;   /* primary text */
-    --color-neutral-900:  #e0e0e0;
-    --color-neutral-950:  #f0f0f0;
-    --color-neutral-1000: #ffffff;
+    /* --- Color: OpenCode Warm Darks --- */
+    --color-warm-950:  #201d1d;   /* primary dark, buttons, page bg (dark mode) */
+    --color-warm-900:  #302c2c;   /* elevated surface (dark mode)               */
+    --color-warm-850:  #3a3535;   /* slightly lighter surface                   */
+    --color-warm-800:  #646262;   /* border outline, interactive rings          */
+    --color-warm-700:  #9a9898;   /* mid gray — secondary text, tab borders     */
+    --color-warm-600:  #6e6e73;   /* muted text, disabled, placeholders         */
+    --color-warm-550:  #424245;   /* secondary text on light backgrounds        */
 
-    /* --- Color: Blue (accent / interactive) --- */
-    --color-blue-100:  #094771;   /* active / selected background */
-    --color-blue-200:  #0e639c;   /* button background */
-    --color-blue-300:  #1177bb;
-    --color-blue-400:  #3794ff;   /* links, focus rings */
-    --color-blue-500:  #4fc3f7;   /* logo / highlight */
-    --color-blue-600:  #75beff;
+    /* --- Color: OpenCode Warm Lights --- */
+    --color-warm-100:  #fdfcfc;   /* primary text on dark, button text          */
+    --color-warm-150:  #f8f7f7;   /* input backgrounds                          */
+    --color-warm-200:  #f1eeee;   /* light mode surface                         */
 
-    /* --- Color: Green --- */
-    --color-green-300: #4ec9b0;   /* types / teal */
-    --color-green-400: #6a9955;   /* comments */
-    --color-green-500: #89d185;
+    /* --- Color: Accent Blue (Apple HIG) --- */
+    --color-blue-500:  #007aff;   /* primary accent                             */
+    --color-blue-600:  #0056b3;   /* hover                                      */
+    --color-blue-700:  #004085;   /* active / pressed                           */
 
-    /* --- Color: Yellow / Orange --- */
-    --color-yellow-300: #dcdcaa;  /* functions */
-    --color-yellow-400: #d7ba7d;  /* attributes */
-    --color-orange-300: #ce9178;  /* strings */
-    --color-orange-400: #ff9800;  /* warnings */
+    /* --- Color: Danger Red (Apple HIG) --- */
+    --color-red-500:   #ff3b30;   /* error, destructive                         */
+    --color-red-600:   #d70015;   /* danger hover                               */
+    --color-red-700:   #a50011;   /* danger active                              */
 
-    /* --- Color: Red --- */
-    --color-red-300: #f44747;     /* errors */
-    --color-red-400: #d16969;
+    /* --- Color: Success Green (Apple HIG) --- */
+    --color-green-500: #30d158;   /* success states                             */
+    --color-green-600: #25a244;   /* success hover                              */
 
-    /* --- Color: Purple --- */
-    --color-purple-300: #c586c0;  /* keywords */
-    --color-purple-400: #b5cea8;  /* numbers */
+    /* --- Color: Warning Orange (Apple HIG) --- */
+    --color-orange-500: #ff9f0a;  /* warning states                             */
+    --color-orange-600: #cc7f08;  /* warning hover                              */
+    --color-orange-700: #995f06;  /* warning active                             */
 
-    /* --- Color: Special --- */
-    --color-selection-bg:  #264f78;  /* text selection background */
-    --color-cursor:        #aeafad;  /* editor cursor */
+    /* --- Color: Borders --- */
+    --color-border-warm:    rgba(15, 0, 0, 0.12);  /* default — warm transparent */
+    --color-border-tab:     #9a9898;                /* tab underline indicator    */
+    --color-border-outline: #646262;                /* container outlines         */
 
-    /* --- Typography: Font families --- */
-    --font-family-ui:   'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'SF Mono', monospace;
+    /* --- Syntax highlighting (warm monospace palette) --- */
+    --color-syntax-keyword:   #ff9f0a;   /* keywords  — orange                  */
+    --color-syntax-string:    #30d158;   /* strings   — green                   */
+    --color-syntax-number:    #007aff;   /* numbers   — blue                    */
+    --color-syntax-comment:   #6e6e73;   /* comments  — muted                   */
+    --color-syntax-function:  #fdfcfc;   /* functions — primary light            */
+    --color-syntax-type:      #9a9898;   /* types     — mid gray                */
+    --color-syntax-attribute: #ff3b30;   /* attributes — red                    */
+    --color-syntax-variable:  #9a9898;   /* variables — mid gray                */
 
-    /* --- Typography: Font sizes (modular scale 1.25) --- */
-    --font-size-2xs:  0.64rem;   /* 10.24px */
-    --font-size-xs:   0.75rem;   /* 12px    */
-    --font-size-sm:   0.875rem;  /* 14px    */
-    --font-size-md:   1rem;      /* 16px    */
-    --font-size-lg:   1.125rem;  /* 18px    */
-    --font-size-xl:   1.25rem;   /* 20px    */
-    --font-size-2xl:  1.5rem;    /* 24px    */
-    --font-size-3xl:  1.875rem;  /* 30px    */
-    --font-size-4xl:  2.25rem;   /* 36px    */
+    /* --- Typography: Font family (Berkeley Mono, single stack) --- */
+    --font-family-mono: 'Berkeley Mono', 'IBM Plex Mono', ui-monospace,
+                        SFMono-Regular, Menlo, Monaco, Consolas,
+                        'Liberation Mono', 'Courier New', monospace;
+
+    /* --- Typography: Font sizes --- */
+    --font-size-caption:  0.875rem;  /* 14px — footnotes, metadata              */
+    --font-size-body:     1rem;      /* 16px — standard body                    */
+    --font-size-h2:       1rem;      /* 16px — section titles (bold)            */
+    --font-size-h1:       2.375rem;  /* 38px — hero headlines                   */
 
     /* --- Typography: Font weights --- */
-    --font-weight-regular:   400;
-    --font-weight-medium:    500;
-    --font-weight-semibold:  600;
-    --font-weight-bold:      700;
+    --font-weight-regular: 400;
+    --font-weight-medium:  500;
+    --font-weight-bold:    700;
 
     /* --- Typography: Line heights --- */
-    --line-height-tight:    1.2;
-    --line-height-snug:     1.35;
-    --line-height-normal:   1.5;
-    --line-height-relaxed:  1.65;
-    --line-height-code:     1.6;
+    --line-height-tight:   1.00;  /* compact labels, tabs, interactive elements */
+    --line-height-standard: 1.50; /* headings, body text                        */
+    --line-height-relaxed: 2.00;  /* captions, footnotes, button text           */
 
-    /* --- Spacing (4px base grid) --- */
-    --space-0:    0;
+    /* --- Spacing (8px base grid) --- */
     --space-px:   1px;
-    --space-0-5:  0.125rem;   /* 2px  */
-    --space-1:    0.25rem;    /* 4px  */
-    --space-1-5:  0.375rem;   /* 6px  */
-    --space-2:    0.5rem;     /* 8px  */
-    --space-2-5:  0.625rem;   /* 10px */
-    --space-3:    0.75rem;    /* 12px */
-    --space-4:    1rem;       /* 16px */
-    --space-5:    1.25rem;    /* 20px */
-    --space-6:    1.5rem;     /* 24px */
-    --space-8:    2rem;       /* 32px */
-    --space-10:   2.5rem;     /* 40px */
-    --space-12:   3rem;       /* 48px */
-    --space-16:   4rem;       /* 64px */
-    --space-20:   5rem;       /* 80px */
-    --space-24:   6rem;       /* 96px */
+    --space-0-5:  0.125rem;  /* 2px  */
+    --space-1:    0.25rem;   /* 4px  — micro adjustments                       */
+    --space-2:    0.5rem;    /* 8px  — base unit                               */
+    --space-3:    0.75rem;   /* 12px */
+    --space-4:    1rem;      /* 16px */
+    --space-5:    1.25rem;   /* 20px — input/button padding                    */
+    --space-6:    1.5rem;    /* 24px */
+    --space-8:    2rem;      /* 32px */
+    --space-10:   2.5rem;    /* 40px */
+    --space-12:   3rem;      /* 48px */
+    --space-16:   4rem;      /* 64px */
+    --space-20:   5rem;      /* 80px */
+    --space-24:   6rem;      /* 96px */
 
     /* --- Border radius --- */
-    --radius-none:  0;
-    --radius-sm:    2px;
-    --radius-md:    4px;
-    --radius-lg:    6px;
-    --radius-xl:    8px;
-    --radius-2xl:   12px;
-    --radius-3xl:   16px;
-    --radius-full:  9999px;
+    --radius-default: 4px;   /* buttons, containers, badges — everywhere       */
+    --radius-input:   6px;   /* form inputs only — the most generous           */
+    --radius-none:    0;
 
     /* --- Border widths --- */
     --border-width-thin:   1px;
     --border-width-medium: 2px;
-    --border-width-thick:  4px;
 
-    /* --- Shadows --- */
+    /* --- Shadows: intentionally none — flat terminal aesthetic --- */
     --shadow-none: none;
-    --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md:   0 4px 6px  rgba(0, 0, 0, 0.4);
-    --shadow-lg:   0 8px 16px rgba(0, 0, 0, 0.5);
-    --shadow-xl:   0 16px 32px rgba(0, 0, 0, 0.6);
-    --shadow-focus: 0 0 0 2px var(--color-blue-400);
 
     /* --- Z-index --- */
     --z-below:   -1;
@@ -153,133 +132,168 @@
     --z-toast:   400;
     --z-tooltip: 500;
 
-    /* --- Transitions --- */
-    --duration-fast:    100ms;
-    --duration-normal:  200ms;
-    --duration-slow:    300ms;
-    --ease-default:     ease;
-    --ease-in-out:      cubic-bezier(0.4, 0, 0.2, 1);
-    --ease-bounce:      cubic-bezier(0.34, 1.56, 0.64, 1);
-    --transition-fast:  var(--duration-fast)   var(--ease-in-out);
-    --transition:       var(--duration-normal) var(--ease-in-out);
-    --transition-slow:  var(--duration-slow)   var(--ease-in-out);
+    /* --- Transitions (minimal, terminal-inspired) --- */
+    --duration-fast:   100ms;
+    --duration-normal: 150ms;
+    --ease-default:    ease;
+    --transition-fast: var(--duration-fast)   var(--ease-default);
+    --transition:      var(--duration-normal) var(--ease-default);
   }
 
 
   /* ---------------------------------------------------------------------------
-     TIER 2 — SEMANTIC TOKENS
-     Map primitives to intent. These are the tokens components should use.
+     TIER 2 — SEMANTIC TOKENS (DARK MODE — default)
+     Intent-driven. Components use these, never primitives.
   --------------------------------------------------------------------------- */
-  :root {
+  :root,
+  [data-theme="dark"] {
 
     /* --- Backgrounds --- */
-    --color-bg:           var(--color-neutral-100);   /* page / editor canvas */
-    --color-bg-panel:     var(--color-neutral-150);   /* sidebar, panels */
-    --color-bg-toolbar:   var(--color-neutral-200);   /* toolbar, top bar */
-    --color-bg-elevated:  var(--color-neutral-200);   /* dropdowns, popovers */
-    --color-bg-sunken:    var(--color-neutral-50);    /* inset areas, wells */
-    --color-bg-hover:     var(--color-neutral-250);   /* hover state */
-    --color-bg-active:    var(--color-blue-100);      /* active / selected */
-    --color-bg-selection: var(--color-selection-bg);  /* text selection */
+    --color-bg:           var(--color-warm-950);   /* page canvas               */
+    --color-bg-panel:     var(--color-warm-900);   /* sidebar, panels, cards    */
+    --color-bg-toolbar:   var(--color-warm-900);   /* top bar                   */
+    --color-bg-elevated:  var(--color-warm-850);   /* dropdowns, popovers       */
+    --color-bg-hover:     var(--color-warm-900);   /* hover state               */
+    --color-bg-active:    var(--color-warm-850);   /* selected / active         */
 
-    /* --- Surfaces (named for component contexts) --- */
-    --color-surface-card:   var(--color-neutral-150);
-    --color-surface-input:  var(--color-neutral-100);
-    --color-surface-modal:  var(--color-neutral-150);
-    --color-surface-code:   var(--color-neutral-100);
+    /* --- Surfaces --- */
+    --color-surface-card:  var(--color-warm-900);
+    --color-surface-input: var(--color-warm-150);  /* inputs always light bg    */
+    --color-surface-modal: var(--color-warm-900);
 
     /* --- Borders --- */
-    --color-border:         var(--color-neutral-300);
-    --color-border-light:   var(--color-neutral-400);
-    --color-border-focus:   var(--color-blue-400);
-    --color-border-error:   var(--color-red-300);
+    --color-border:        var(--color-border-warm);     /* default subtle       */
+    --color-border-strong: var(--color-border-outline);  /* container outlines   */
+    --color-border-focus:  var(--color-blue-500);        /* focus state          */
+    --color-border-error:  var(--color-red-500);
 
     /* --- Text --- */
-    --color-text:           var(--color-neutral-850);   /* primary body text */
-    --color-text-secondary: var(--color-neutral-550);   /* labels, captions */
-    --color-text-muted:     var(--color-neutral-500);   /* placeholders, meta */
-    --color-text-disabled:  var(--color-neutral-450);
-    --color-text-inverse:   var(--color-neutral-100);   /* text on light bg */
-    --color-text-link:      var(--color-blue-400);
-    --color-text-link-hover:var(--color-blue-500);
-    --color-text-code:      var(--color-orange-300);    /* inline code */
+    --color-text:           var(--color-warm-100);   /* primary body text        */
+    --color-text-secondary: var(--color-warm-700);   /* labels, captions         */
+    --color-text-muted:     var(--color-warm-600);   /* placeholders, meta       */
+    --color-text-disabled:  var(--color-warm-600);
+    --color-text-inverse:   var(--color-warm-950);   /* text on light bg         */
+    --color-text-on-input:  var(--color-warm-950);   /* text inside inputs       */
+    --color-text-link:      var(--color-warm-100);   /* links (dark context)     */
+    --color-text-link-hover:var(--color-blue-500);   /* links on hover           */
 
     /* --- Interactive / Brand --- */
-    --color-accent:         var(--color-blue-400);
-    --color-accent-hover:   var(--color-blue-500);
-    --color-accent-bg:      var(--color-blue-200);
-    --color-accent-bg-hover:var(--color-blue-300);
+    --color-accent:          var(--color-blue-500);
+    --color-accent-hover:    var(--color-blue-600);
+    --color-accent-active:   var(--color-blue-700);
 
-    /* --- Status / Semantic colours --- */
-    --color-success:        var(--color-green-500);
-    --color-warning:        var(--color-orange-400);
-    --color-error:          var(--color-red-300);
-    --color-info:           var(--color-blue-400);
+    /* --- Status / Semantic --- */
+    --color-success:         var(--color-green-500);
+    --color-success-hover:   var(--color-green-600);
+    --color-warning:         var(--color-orange-500);
+    --color-warning-hover:   var(--color-orange-600);
+    --color-warning-active:  var(--color-orange-700);
+    --color-error:           var(--color-red-500);
+    --color-error-hover:     var(--color-red-600);
+    --color-error-active:    var(--color-red-700);
+    --color-info:            var(--color-blue-500);
 
-    /* --- Syntax highlighting aliases --- */
-    --color-syntax-keyword:   var(--color-purple-300);
-    --color-syntax-string:    var(--color-orange-300);
-    --color-syntax-number:    var(--color-purple-400);
-    --color-syntax-comment:   var(--color-green-400);
-    --color-syntax-function:  var(--color-yellow-300);
-    --color-syntax-type:      var(--color-green-300);
-    --color-syntax-attribute: var(--color-yellow-400);
-    --color-syntax-variable:  var(--color-blue-500);
+    /* --- Syntax highlighting --- */
+    --color-syntax-kw:   var(--color-syntax-keyword);
+    --color-syntax-str:  var(--color-syntax-string);
+    --color-syntax-num:  var(--color-syntax-number);
+    --color-syntax-cmt:  var(--color-syntax-comment);
+    --color-syntax-fn:   var(--color-syntax-function);
+    --color-syntax-tp:   var(--color-syntax-type);
+    --color-syntax-attr: var(--color-syntax-attribute);
+    --color-syntax-var:  var(--color-syntax-variable);
 
     /* --- Typography: semantic aliases --- */
-    --font-ui:              var(--font-family-ui);
-    --font-mono:            var(--font-family-mono);
+    --font-ui:   var(--font-family-mono);
+    --font-mono: var(--font-family-mono);
 
-    --text-size-body:       var(--font-size-sm);     /* 14px — VSCode default */
-    --text-size-body-lg:    var(--font-size-md);     /* 16px */
-    --text-size-small:      var(--font-size-xs);     /* 12px */
-    --text-size-tiny:       var(--font-size-2xs);    /* 10px */
-    --text-size-h1:         var(--font-size-3xl);
-    --text-size-h2:         var(--font-size-2xl);
-    --text-size-h3:         var(--font-size-xl);
-    --text-size-h4:         var(--font-size-lg);
-    --text-size-code:       var(--font-size-sm);
+    --text-size-body:    var(--font-size-body);
+    --text-size-small:   var(--font-size-caption);
+    --text-size-h1:      var(--font-size-h1);
+    --text-size-h2:      var(--font-size-h2);
 
     --text-weight-normal:   var(--font-weight-regular);
     --text-weight-emphasis: var(--font-weight-medium);
-    --text-weight-strong:   var(--font-weight-semibold);
-    --text-weight-heading:  var(--font-weight-semibold);
+    --text-weight-heading:  var(--font-weight-bold);
 
-    --text-leading-body:    var(--line-height-normal);
-    --text-leading-heading: var(--line-height-tight);
-    --text-leading-code:    var(--line-height-code);
+    --text-leading-body:    var(--line-height-standard);
+    --text-leading-heading: var(--line-height-standard);
+    --text-leading-tight:   var(--line-height-tight);
+    --text-leading-relaxed: var(--line-height-relaxed);
 
-    /* --- Layout / Spacing: semantic aliases --- */
-    --spacing-page-x:     var(--space-6);    /* 24px — page horizontal padding */
-    --spacing-page-y:     var(--space-10);   /* 40px — page vertical padding */
-    --spacing-section:    var(--space-8);    /* 32px — between major sections */
-    --spacing-component:  var(--space-4);    /* 16px — between components */
-    --spacing-element:    var(--space-2);    /* 8px  — between elements */
-    --spacing-tight:      var(--space-1);    /* 4px  — tight groupings */
+    /* --- Layout / Spacing semantic aliases --- */
+    --spacing-page-x:    var(--space-6);    /* 24px — page horizontal padding   */
+    --spacing-page-y:    var(--space-8);    /* 32px — page vertical padding     */
+    --spacing-section:   var(--space-12);   /* 48px — between major sections    */
+    --spacing-component: var(--space-4);    /* 16px — between components        */
+    --spacing-element:   var(--space-2);    /* 8px  — between elements          */
+    --spacing-tight:     var(--space-1);    /* 4px  — tight groupings           */
 
-    --max-width-content:  800px;
-    --max-width-wide:     1200px;
-    --sidebar-width:      320px;
-    --toolbar-height:     40px;
-    --header-height:      48px;
+    --max-width-content: 900px;
+    --toolbar-height:    44px;
+    --header-height:     44px;
 
     /* --- Borders: semantic aliases --- */
-    --border-default:     var(--border-width-thin) solid var(--color-border);
-    --border-light:       var(--border-width-thin) solid var(--color-border-light);
-    --border-focus:       var(--border-width-medium) solid var(--color-border-focus);
-    --border-error:       var(--border-width-thin) solid var(--color-border-error);
+    --border-default:    var(--border-width-thin) solid var(--color-border);
+    --border-strong:     var(--border-width-thin) solid var(--color-border-strong);
+    --border-focus:      var(--border-width-medium) solid var(--color-border-focus);
+    --border-error:      var(--border-width-thin) solid var(--color-border-error);
 
     /* --- Radius: semantic aliases --- */
-    --radius-control:     var(--radius-md);   /* inputs, buttons */
-    --radius-card:        var(--radius-xl);   /* cards, panels */
-    --radius-badge:       var(--radius-full); /* tags, pills */
-    --radius-modal:       var(--radius-2xl);  /* modals */
+    --radius-control: var(--radius-default);  /* buttons, containers            */
+    --radius-card:    var(--radius-default);  /* cards, panels                  */
+    --radius-badge:   var(--radius-default);  /* tags, badges                   */
+    --radius-modal:   var(--radius-default);  /* modals                         */
 
-    /* --- Shadows: semantic aliases --- */
-    --shadow-card:        var(--shadow-md);
-    --shadow-modal:       var(--shadow-xl);
-    --shadow-dropdown:    var(--shadow-lg);
-    --shadow-focus:       0 0 0 2px var(--color-border-focus);
+    /* --- Shadows: none, intentional --- */
+    --shadow-card:     var(--shadow-none);
+    --shadow-modal:    var(--shadow-none);
+    --shadow-dropdown: var(--shadow-none);
+    --shadow-focus:    var(--shadow-none);
+
+    /* --- Color scheme --- */
+    color-scheme: dark;
+  }
+
+
+  /* ---------------------------------------------------------------------------
+     TIER 2 — SEMANTIC TOKENS (LIGHT MODE)
+     Only overrides — primitives stay the same.
+  --------------------------------------------------------------------------- */
+  [data-theme="light"] {
+
+    /* --- Backgrounds --- */
+    --color-bg:           var(--color-warm-200);   /* #f1eeee — warm light canvas */
+    --color-bg-panel:     var(--color-warm-150);   /* #f8f7f7 — panel bg          */
+    --color-bg-toolbar:   var(--color-warm-150);   /* top bar                     */
+    --color-bg-elevated:  var(--color-warm-100);   /* #fdfcfc — elevated elements */
+    --color-bg-hover:     var(--color-warm-150);   /* hover state                 */
+    --color-bg-active:    var(--color-warm-200);   /* selected / active           */
+
+    /* --- Surfaces --- */
+    --color-surface-card:  var(--color-warm-150);
+    --color-surface-input: var(--color-warm-150);
+    --color-surface-modal: var(--color-warm-150);
+
+    /* --- Borders --- */
+    --color-border:        var(--color-border-warm);     /* same warm transparent */
+    --color-border-strong: var(--color-border-outline);
+
+    /* --- Text --- */
+    --color-text:           var(--color-warm-950);   /* #201d1d dark on light    */
+    --color-text-secondary: var(--color-warm-550);   /* #424245                  */
+    --color-text-muted:     var(--color-warm-600);   /* #6e6e73                  */
+    --color-text-disabled:  var(--color-warm-600);
+    --color-text-inverse:   var(--color-warm-100);
+    --color-text-on-input:  var(--color-warm-950);
+    --color-text-link:      var(--color-warm-950);
+    --color-text-link-hover:var(--color-blue-500);
+
+    /* --- Syntax highlighting (lighter on light bg) --- */
+    --color-syntax-fn:   var(--color-warm-950);     /* functions — primary dark  */
+
+    /* --- Color scheme --- */
+    color-scheme: light;
   }
 
 } /* end @layer tokens */

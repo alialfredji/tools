@@ -1,93 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dev Tools</title>
-    <meta name="color-scheme" content="dark">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <meta name="color-scheme" content="dark light">
     <link rel="stylesheet" href="shared/tokens.css" />
     <link rel="stylesheet" href="shared/base.css" />
     <link rel="stylesheet" href="shared/components.css" />
     <style>
         body {
-            padding: 40px 20px;
+            padding: var(--space-10) var(--space-6);
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-8);
         }
 
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--color-text);
+        .page-header h1 {
+            margin: 0;
         }
 
         .subtitle {
             color: var(--color-text-secondary);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
+            margin: var(--space-1) 0 0 0;
+            font-size: var(--font-size-caption);
         }
 
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-4);
+            margin-top: var(--space-6);
         }
 
         .tool-card {
             background: var(--color-bg-panel);
             border: 1px solid var(--color-border);
             border-radius: var(--radius-control);
-            padding: 1.5rem;
+            padding: var(--space-5);
             text-decoration: none;
             color: var(--color-text);
-            transition: border-color 0.15s, background 0.15s;
+            display: block;
+            transition: border-color var(--transition-fast), background var(--transition-fast);
         }
 
         .tool-card:hover {
-            border-color: var(--color-accent);
+            border-color: var(--color-border-strong);
             background: var(--color-bg-hover);
+            color: var(--color-text);
         }
 
         .tool-name {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--color-accent);
+            font-size: var(--text-size-body);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-1);
+            color: var(--color-text);
         }
 
         .tool-description {
             color: var(--color-text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.5;
+            font-size: var(--font-size-caption);
+            line-height: var(--line-height-standard);
         }
 
-        .loading {
-            text-align: center;
+        .loading-msg {
             color: var(--color-text-secondary);
-            padding: 2rem;
+            padding: var(--space-8) 0;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🛠️ Dev Tools</h1>
-        <p class="subtitle">A collection of utility tools</p>
-        
+    <div style="max-width: var(--max-width-content); margin: 0 auto;">
+        <div class="page-header">
+            <div>
+                <h1>dev tools</h1>
+                <p class="subtitle">a collection of utility tools</p>
+            </div>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">light</button>
+        </div>
+
         <div id="tools-list" class="tools-grid">
-            <div class="loading">Loading tools...</div>
+            <p class="loading-msg">loading...</p>
         </div>
     </div>
 
     <script>
-        // Tool descriptions mapping
-        const toolDescriptions = {
+        (function() {
+            var saved = localStorage.getItem('theme');
+            var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            var theme = saved || preferred;
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('theme-toggle').textContent = theme === 'dark' ? 'light' : 'dark';
+        })();
+
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            var current = document.documentElement.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            this.textContent = next === 'dark' ? 'light' : 'dark';
+        });
+
+        var toolDescriptions = {
             'tools/blur-image.html': 'Blur sensitive areas of images securely',
             'tools/fake-tweet.html': 'Generate fake tweet screenshots',
             'tools/jsoneditor.html': 'Edit and format JSON data',
@@ -96,25 +114,21 @@
             'tools/pdf-to-markdown.html': 'Convert PDF documents to markdown'
         };
 
-        // Function to format filename to title
         function formatToolName(filename) {
             return filename
                 .replace('tools/', '')
                 .replace('.html', '')
                 .split('-')
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
                 .join(' ');
         }
 
-        // Function to get description
         function getDescription(filename) {
-            return toolDescriptions[filename] || 'No description available';
+            return toolDescriptions[filename] || 'no description available';
         }
 
-        // Function to discover and list tools
         async function loadTools() {
-            const toolsList = document.getElementById('tools-list');
-            const knownTools = [
+            var toolsList = document.getElementById('tools-list');
+            var knownTools = [
                 'tools/blur-image.html',
                 'tools/fake-tweet.html',
                 'tools/jsoneditor.html',
@@ -123,38 +137,32 @@
                 'tools/pdf-to-markdown.html'
             ];
 
-            // Check which tools exist by trying to fetch them
-            const tools = [];
-            for (const tool of knownTools) {
+            var tools = [];
+            for (var i = 0; i < knownTools.length; i++) {
+                var tool = knownTools[i];
                 try {
-                    const response = await fetch(tool, { method: 'HEAD' });
-                    if (response.ok) {
-                        tools.push(tool);
-                    }
+                    var response = await fetch(tool, { method: 'HEAD' });
+                    if (response.ok) tools.push(tool);
                 } catch (e) {
-                    // If HEAD request fails, assume it exists (for file:// protocol)
                     tools.push(tool);
                 }
             }
 
             if (tools.length === 0) {
-                toolsList.innerHTML = '<p class="loading">No tools found</p>';
+                toolsList.innerHTML = '<p class="loading-msg">no tools found</p>';
                 return;
             }
 
-            // Sort tools alphabetically
             tools.sort();
 
-            // Generate tool cards
-            toolsList.innerHTML = tools.map(tool => `
-                <a href="${tool}" class="tool-card">
-                    <div class="tool-name">${formatToolName(tool)}</div>
-                    <div class="tool-description">${getDescription(tool)}</div>
-                </a>
-            `).join('');
+            toolsList.innerHTML = tools.map(function(tool) {
+                return '<a href="' + tool + '" class="tool-card">' +
+                    '<div class="tool-name">' + formatToolName(tool) + '</div>' +
+                    '<div class="tool-description">' + getDescription(tool) + '</div>' +
+                    '</a>';
+            }).join('');
         }
 
-        // Load tools when page loads
         loadTools();
     </script>
 </body>

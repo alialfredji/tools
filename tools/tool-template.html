@@ -1,15 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="dark light" />
   <title>Tool Name</title>
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <!-- Shared design system (required, in this order) -->
   <link rel="stylesheet" href="../shared/tokens.css" />
@@ -17,91 +12,68 @@
   <link rel="stylesheet" href="../shared/components.css" />
 
   <style>
-    /* Tool-specific layout only — never redefine tokens here.
-       Use @layer overrides { } to change shared component appearance. */
-
     #app {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
     }
 
-    /* Main content area */
     #main {
       flex: 1;
-      padding: var(--space-6);
+      padding: var(--spacing-page-y) var(--spacing-page-x);
     }
   </style>
 </head>
 <body>
 <div id="app">
 
-  <!-- Top toolbar -->
-  <nav class="toolbar">
-    <span style="font-weight:600;font-size:13px;">Tool Name</span>
+  <header class="app-header">
+    <span style="font-weight:var(--font-weight-bold);">Tool Name</span>
     <div style="flex:1"></div>
-    <button class="btn btn--sm btn--outline" id="btn-action">Action</button>
-  </nav>
+    <button class="btn btn-secondary btn-sm" id="btn-action">Action</button>
+    <button class="theme-toggle" id="theme-toggle">light</button>
+  </header>
 
-  <!-- Main content -->
   <main id="main">
-    <div class="container">
+    <div style="max-width:var(--max-width-content);margin:0 auto;">
 
-      <!-- Example two-pane layout -->
-      <div class="split-layout">
+      <h1>Tool Name</h1>
 
-        <!-- Input panel -->
-        <div class="panel">
-          <div class="panel__header">
-            <h3 class="panel__title">Input</h3>
-          </div>
-          <div class="panel__body">
-            <div class="form-group">
-              <label class="label" for="input-field">Field label</label>
-              <textarea class="input" id="input-field" rows="8" placeholder="Paste content here…"></textarea>
-            </div>
-            <button class="btn" id="btn-process">Process</button>
-          </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+
+        <div>
+          <h2>Input</h2>
+          <textarea id="input-field" rows="8" placeholder="Paste content here…"></textarea>
+          <button class="btn" id="btn-process" style="margin-top:var(--space-2);">Process</button>
         </div>
 
-        <!-- Output panel -->
-        <div class="panel">
-          <div class="panel__header">
-            <h3 class="panel__title">Output</h3>
-            <button class="btn btn--ghost btn--sm" id="btn-copy">Copy</button>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-2);">
+            <h2 style="margin:0;">Output</h2>
+            <button class="btn btn-ghost btn-sm" id="btn-copy">Copy</button>
           </div>
-          <div class="panel__body">
-            <div class="code-block">
-              <div class="code-block__header">
-                <span class="code-block__lang">text</span>
-              </div>
-              <pre><code id="output">Results appear here.</code></pre>
-            </div>
-          </div>
+          <pre style="background:var(--color-bg-panel);border:1px solid var(--color-border);border-radius:var(--radius-control);padding:var(--space-4);overflow:auto;min-height:200px;"><code id="output">Results appear here.</code></pre>
         </div>
 
-      </div><!-- /.split-layout -->
+      </div>
 
-    </div><!-- /.container -->
+    </div>
   </main>
 
-</div><!-- /#app -->
+</div>
 
 <script>
 (() => {
   'use strict';
 
-  // ── DOM refs ────────────────────────────────────────────────────────────────
-  const inputField  = document.getElementById('input-field');
-  const btnProcess  = document.getElementById('btn-process');
-  const btnCopy     = document.getElementById('btn-copy');
-  const output      = document.getElementById('output');
+  const inputField = document.getElementById('input-field');
+  const btnProcess = document.getElementById('btn-process');
+  const btnCopy    = document.getElementById('btn-copy');
+  const output     = document.getElementById('output');
 
-  // ── Core logic ──────────────────────────────────────────────────────────────
   function process() {
     const raw = inputField.value.trim();
     if (!raw) return;
-    // TODO: implement tool logic
     output.textContent = raw;
   }
 
@@ -114,9 +86,25 @@
     } catch { /* silent */ }
   }
 
-  // ── Events ──────────────────────────────────────────────────────────────────
   btnProcess.addEventListener('click', process);
   btnCopy.addEventListener('click', copyOutput);
+
+  (function() {
+    var saved = localStorage.getItem('theme');
+    var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    var theme = saved || preferred;
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.textContent = theme === 'dark' ? 'light' : 'dark';
+  })();
+
+  document.getElementById('theme-toggle').addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    this.textContent = next === 'dark' ? 'light' : 'dark';
+  });
 
 })();
 </script>

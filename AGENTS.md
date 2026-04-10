@@ -2,7 +2,7 @@
 
 Agent instructions for the `tools` repository.
 This file is read by AI coding agents (Copilot, Claude, Cursor, Windsurf, Codex, etc.) on every request.
-Keep it concise. Detailed docs live in `shared/` file headers and `DESIGN_SYSTEM_PLAN.md`.
+Keep it concise. Detailed specs live in `DESIGN.md` and `shared/` file headers.
 
 ---
 
@@ -12,50 +12,78 @@ A collection of standalone developer utility tools. Each tool is a **single vani
 
 **Tools:**
 - `index.html` — tool directory / landing page
-- `blur-image.html` — blur sensitive areas of images
-- `fake-tweet.html` — generate fake tweet screenshots
-- `jsoneditor.html` — JSON editor and formatter
-- `markdown-merger.html` — merge multiple markdown files
-- `markdown-renderer.html` — markdown + Mermaid live preview
-- `pdf-to-markdown.html` — convert PDFs to markdown
+- `tools/blur-image.html` — blur sensitive areas of images
+- `tools/fake-tweet.html` — generate fake tweet screenshots
+- `tools/jsoneditor.html` — JSON editor and formatter
+- `tools/markdown-merger.html` — merge multiple markdown files
+- `tools/markdown-renderer.html` — markdown + Mermaid live preview
+- `tools/pdf-to-markdown.html` — convert PDFs to markdown
+- `tools/tool-template.html` — reference template for new tools
 
 ---
 
 ## Design System
 
 ### North Star
-**VSCode Dark Modern** palette. Every color in every tool must trace back to a token in `shared/tokens.css`. No hardcoded hex values outside that file.
+**OpenCode-inspired warm monospace aesthetic** — see `DESIGN.md` for the full specification. Every color traces back to a token in `shared/tokens.css`. No hardcoded hex values outside that file.
 
-### Fonts
-| Font | Use | Weight |
-|------|-----|--------|
-| **DM Sans** | All UI text, labels, buttons, body copy | 300–700 |
-| **JetBrains Mono** | Code, `<pre>`, `<code>`, monospace inputs | 400, 500, 600 |
+### Font
+**Berkeley Mono is the sole typeface — monospace everywhere.**
 
-Font loading pattern (copy exactly into every tool `<head>`):
+| Use | Family |
+|-----|--------|
+| All text — headings, body, buttons, code, labels | `'Berkeley Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace` |
+
+No Google Fonts. The font stack is defined in `--font-family-mono` in `shared/tokens.css` and aliased to both `--font-ui` and `--font-mono`. Do not add any `<link>` tags for fonts.
+
+### Light/Dark Mode
+All tools support both themes. The active theme is set via `data-theme="dark"` or `data-theme="light"` on the `<html>` element. Semantic tokens in `shared/tokens.css` provide different values per theme.
+
+Theme toggle pattern — add to every tool's `<html>` and JS:
 ```html
-<meta name="color-scheme" content="dark">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<html lang="en" data-theme="dark">
+<meta name="color-scheme" content="dark light">
+```
+
+```js
+(function() {
+    var saved = localStorage.getItem('theme');
+    var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    var theme = saved || preferred;
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.textContent = theme === 'dark' ? 'light' : 'dark';
+})();
+document.getElementById('theme-toggle').addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-theme');
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    this.textContent = next === 'dark' ? 'light' : 'dark';
+});
+```
+
+Add the toggle button (use `.theme-toggle` class from `shared/components.css`):
+```html
+<button class="theme-toggle" id="theme-toggle">light</button>
 ```
 
 ### Shared CSS Files
 
 | File | Purpose |
 |------|---------|
-| `shared/tokens.css` | CSS custom property definitions — primitives and semantics |
-| `shared/base.css` | `@layer` stack declaration, CSS reset, element defaults, utilities |
+| `shared/tokens.css` | CSS custom property definitions — primitives and semantics, dark + light mode |
+| `shared/base.css` | `@layer` stack declaration, CSS reset, element defaults |
 | `shared/components.css` | Reusable UI component classes |
 
-**Required `<head>` link order** (after fonts):
+**Required `<head>` order** (no font links — fonts are in the stack):
 ```html
 <link rel="stylesheet" href="../shared/tokens.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="../shared/components.css">
 <style>/* tool-specific overrides only */</style>
 ```
-Adjust the relative path `../shared/` if tool files move.
+Use `href="shared/..."` (no leading `../`) for `index.html` in the repo root.
 
 ---
 
@@ -63,28 +91,32 @@ Adjust the relative path `../shared/` if tool files move.
 
 These rules are absolute. Do not deviate.
 
-1. **Never hardcode a color hex, rgb(), or hsl() value** outside of `shared/tokens.css`. Always use a semantic token: `var(--color-bg)`, `var(--color-text)`, `var(--color-accent)`, etc.
+1. **Never hardcode a color hex, rgb(), or rgba() value** outside of `shared/tokens.css`. Use semantic tokens: `var(--color-bg)`, `var(--color-text)`, etc. Exception: RGBA values needed inside CSS functions (e.g. `radial-gradient`) that can't use custom properties may be stored in tool-local CSS variables prefixed `--local-*`.
 
-2. **Never modify primitive tokens** (the `--color-neutral-*`, `--color-blue-*`, etc. raw values in `shared/tokens.css`). To adjust a color, change a semantic token or add a new semantic token.
+2. **Never modify primitive tokens** (`--color-warm-*`, `--color-blue-*`, etc.). To adjust color intent, change a semantic token or add one.
 
-3. **Never use `!important`** except inside `@layer reset` (where it is already used correctly).
+3. **Never use `!important`** except inside `@layer reset` (where it is already present).
 
-4. **Never use inline `style=""` attributes** for anything beyond one-off dynamic values set by JavaScript (e.g., `element.style.width = computed + 'px'`). Static styles belong in CSS.
+4. **Never use inline `style=""` attributes** for static styles. Dynamic JS-driven values (e.g. `element.style.width = value + 'px'`) are fine.
 
-5. **Always use semantic tokens** in component and layout CSS, not primitive tokens. Example:
+5. **Always use semantic tokens** in component and layout CSS, not primitive tokens:
    - ✅ `color: var(--color-text-secondary);`
-   - ❌ `color: var(--color-neutral-550);`
-   - ❌ `color: #858585;`
+   - ❌ `color: var(--color-warm-700);`
+   - ❌ `color: #9a9898;`
 
-6. **Always load the shared CSS in order**: `tokens.css` → `base.css` → `components.css` → tool `<style>`. The `@layer` declaration in `base.css` governs cascade priority for all three files.
+6. **Always load shared CSS in order**: `tokens.css` → `base.css` → `components.css` → tool `<style>`.
 
-7. **Tool-specific CSS goes in an inline `<style>` tag** after the shared `<link>` tags. Do not create per-tool `.css` files unless the tool has >200 lines of unique styles.
+7. **Tool-specific CSS goes in an inline `<style>` tag** after the shared `<link>` tags.
 
-8. **Prefer `@layer overrides { }` for tool overrides** when the tool needs to change a shared component's appearance. This keeps cascade intent explicit.
+8. **Prefer `@layer overrides { }` for tool overrides** when changing a shared component's appearance.
 
-9. **For the `fake-tweet.html` preview area**: the tweet card renders in an isolated `<div>`. Do not attempt to load parent styles into the tweet card — it has its own hardcoded Twitter-accurate styles that must NOT inherit from the design system.
+9. **For `fake-tweet.html` preview area**: the tweet card has isolated Twitter-accurate styles that must NOT inherit from the design system.
 
-10. **No system-font fallbacks in DM Sans contexts**. The full font stack is defined in `--font-ui`; never use `-apple-system` or `BlinkMacSystemFont` directly in tool CSS.
+10. **No shadows anywhere.** The design is intentionally flat — no `box-shadow`, no `filter: drop-shadow`, no `backdrop-filter`. Depth is communicated through borders and background color shifts only.
+
+11. **Border radius is 4px everywhere, 6px for inputs only.** Never use pills (`9999px`), large radii (`12px+`), or per-element radii outside these two values.
+
+12. **Every new tool must include the theme toggle** (see "Light/Dark Mode" above).
 
 ---
 
@@ -96,8 +128,7 @@ These rules are absolute. Do not deviate.
       lowest priority                            highest priority
 ```
 
-Un-layered styles (anything not wrapped in `@layer`) beat all layered styles.
-Use this for emergency one-off fixes only.
+Un-layered styles beat all layered styles. Use for emergency one-offs only.
 
 ---
 
@@ -106,43 +137,62 @@ Use this for emergency one-off fixes only.
 ```css
 /* Backgrounds */
 var(--color-bg)           /* main canvas */
-var(--color-bg-panel)     /* sidebar / panel */
+var(--color-bg-panel)     /* sidebar / panel / card */
 var(--color-bg-toolbar)   /* top bar */
 var(--color-bg-hover)     /* hover state */
 var(--color-bg-active)    /* selected / active */
 
 /* Text */
-var(--color-text)          /* primary body text */
-var(--color-text-secondary)/* labels, captions */
-var(--color-text-muted)    /* placeholders */
-var(--color-text-link)     /* links */
-var(--color-text-code)     /* inline code */
+var(--color-text)           /* primary body text */
+var(--color-text-secondary) /* labels, captions */
+var(--color-text-muted)     /* placeholders, disabled */
+var(--color-text-link)      /* links */
+var(--color-text-on-input)  /* text inside inputs */
 
 /* Borders */
-var(--color-border)        /* default border */
-var(--color-border-focus)  /* focus ring */
+var(--color-border)         /* default subtle warm border */
+var(--color-border-strong)  /* container outlines */
+var(--color-border-focus)   /* focus ring */
 
 /* Interactive */
-var(--color-accent)        /* primary accent (blue) */
-var(--color-accent-bg)     /* filled button background */
+var(--color-accent)          /* primary blue (#007aff) */
+var(--color-accent-hover)    /* blue hover */
+var(--color-accent-active)   /* blue active */
 
 /* Status */
-var(--color-success) var(--color-warning) var(--color-error) var(--color-info)
+var(--color-success)  var(--color-success-hover)
+var(--color-warning)  var(--color-warning-hover)  var(--color-error)
+var(--color-error-hover)  var(--color-error-active)
+
+/* Syntax highlighting */
+var(--color-syntax-kw)   /* keywords */
+var(--color-syntax-str)  /* strings */
+var(--color-syntax-num)  /* numbers */
+var(--color-syntax-cmt)  /* comments */
+var(--color-syntax-fn)   /* functions */
+var(--color-syntax-tp)   /* types */
+var(--color-syntax-attr) /* attributes */
 
 /* Fonts */
-var(--font-ui)             /* DM Sans stack */
-var(--font-mono)           /* JetBrains Mono stack */
+var(--font-ui)    /* Berkeley Mono stack — all text */
+var(--font-mono)  /* Berkeley Mono stack — same font */
 
-/* Spacing (4px grid) */
-var(--space-1)  /* 4px */   var(--space-2)  /* 8px */
-var(--space-3)  /* 12px */  var(--space-4)  /* 16px */
+/* Spacing (8px base grid) */
+var(--space-2)  /* 8px  */  var(--space-4)  /* 16px */
 var(--space-5)  /* 20px */  var(--space-6)  /* 24px */
-var(--space-8)  /* 32px */  var(--space-10) /* 40px */
+var(--space-8)  /* 32px */  var(--space-12) /* 48px */
 
 /* Radius */
-var(--radius-control)  /* inputs, buttons */
-var(--radius-card)     /* cards, panels */
-var(--radius-badge)    /* tags, pills */
+var(--radius-control)  /* 4px — buttons, containers, badges */
+var(--radius-input)    /* 6px — inputs only */
+
+/* Typography */
+var(--font-weight-regular)  /* 400 */
+var(--font-weight-medium)   /* 500 — links, buttons, nav */
+var(--font-weight-bold)     /* 700 — headings */
+var(--line-height-tight)    /* 1.00 — interactive elements */
+var(--line-height-standard) /* 1.50 — body text, headings */
+var(--line-height-relaxed)  /* 2.00 — captions, button text */
 ```
 
 ---
@@ -150,91 +200,67 @@ var(--radius-badge)    /* tags, pills */
 ## Component Classes Quick Reference
 
 ```html
-<!-- Layout -->
-<div class="page">               <!-- full-page wrapper -->
-<div class="container">          <!-- max-width centered -->
-<div class="split-layout">       <!-- two-pane editor/preview -->
-<nav class="toolbar">            <!-- top toolbar bar -->
-
-<!-- Cards / Panels -->
-<a href="..." class="card">      <!-- tool link card -->
-<div class="panel">              <!-- bordered panel -->
-  <div class="panel__header"><h3 class="panel__title">...</h3></div>
-  <div class="panel__body">...</div>
-</div>
-
 <!-- Buttons -->
-<button class="btn">             <!-- primary -->
-<button class="btn btn--outline">
-<button class="btn btn--ghost">
-<button class="btn btn--danger">
-<button class="btn btn--sm">     <!-- size modifier -->
-<button class="btn btn--icon">   <!-- icon-only square -->
+<button class="btn">primary dark fill</button>
+<button class="btn btn-secondary">outline secondary</button>
+<button class="btn btn-danger">danger red</button>
+<button class="btn btn-success">success green</button>
+<button class="btn btn-ghost">ghost transparent</button>
+<button class="btn btn-sm">small size modifier</button>
+<button class="theme-toggle" id="theme-toggle">light</button>
 
-<!-- Form controls -->
-<div class="form-group">
-  <label class="label">Field</label>
-  <input class="input" type="text">
-  <p class="field-message">hint</p>
-</div>
-<input class="input input--mono" type="text">   <!-- monospace input -->
-<textarea class="input"></textarea>
-<select class="input">...</select>
+<!-- Form inputs (light bg, warm border, 6px radius) -->
+<input type="text" placeholder="...">
+<textarea>...</textarea>
+<select>...</select>
 
-<!-- Status -->
-<span class="badge">default</span>
-<span class="badge badge--accent">active</span>
-<span class="badge badge--error">error</span>
+<!-- Header -->
+<header class="app-header">
+  <span style="font-weight:var(--font-weight-bold);">Title</span>
+  <div style="flex:1"></div>
+  <button class="theme-toggle" id="theme-toggle">light</button>
+</header>
 
-<!-- Code -->
-<div class="code-block">
-  <div class="code-block__header">
-    <span class="code-block__lang">json</span>
-    <button class="btn btn--ghost code-block__copy btn--sm">Copy</button>
-  </div>
-  <pre><code>...</code></pre>
+<!-- Upload zone -->
+<div class="upload-zone" id="drop-zone">
+  <p>Click or drag file here</p>
 </div>
 
 <!-- Tabs -->
-<div class="tabs">
-  <div class="tabs__list" role="tablist">
-    <button class="tabs__tab is-active" role="tab">Tab 1</button>
-    <button class="tabs__tab" role="tab">Tab 2</button>
-  </div>
-  <div class="tabs__panel">...</div>
+<div class="tabs__list" role="tablist">
+  <button class="tabs__tab is-active" role="tab">Tab 1</button>
+  <button class="tabs__tab" role="tab">Tab 2</button>
 </div>
+<div class="tabs__panel">...</div>
 
-<!-- Feedback -->
-<div class="loading">Loading...</div>
-<div class="empty-state">
-  <div class="empty-state__icon">📭</div>
-  <p class="empty-state__title">Nothing here</p>
-</div>
-
-<!-- Utilities -->
-class="u-flex u-items-center u-gap-2"
-class="u-text-muted u-text-sm u-font-medium"
-class="u-truncate"
-class="u-sr-only"   <!-- screen-reader only -->
+<!-- Toast -->
+<div class="toast" id="toast">Copied!</div>
+<script>
+  toast.classList.add('visible');
+  setTimeout(() => toast.classList.remove('visible'), 2000);
+</script>
 ```
 
 ---
 
 ## What NOT to do
 
-- ❌ Add a new `.css` file per tool (unless the tool genuinely warrants it)
-- ❌ Copy-paste the reset or token declarations into a tool's inline `<style>`
-- ❌ Use `position: fixed` without `z-index: var(--z-*)` tokens
-- ❌ Introduce a new font (stick to DM Sans + JetBrains Mono)
-- ❌ Change `color-scheme` to anything other than `dark` — all tools are dark-only
-- ❌ Wrap tool-specific `<style>` in `@layer base` or `@layer components` — those are reserved for shared files
-- ❌ Reference Twitter/X brand colors (used only inside the `.tweet-card` scope in `fake-tweet.html`)
+- ❌ Add Google Fonts or any font `<link>` tags — Berkeley Mono stack is in tokens.css
+- ❌ Hardcode any color value outside `shared/tokens.css`
+- ❌ Use shadows (`box-shadow`, `drop-shadow`, `backdrop-filter`)
+- ❌ Use border radius > 6px (no pills, no `radius-full`, no large radii)
+- ❌ Use `!important` outside `@layer reset`
+- ❌ Create per-tool `.css` files (inline `<style>` only unless >200 lines)
+- ❌ Wrap tool-specific `<style>` in `@layer base` or `@layer components`
+- ❌ Reference Twitter/X brand colors outside `.tweet-card` in `fake-tweet.html`
+- ❌ Ship a new tool without theme toggle support
+- ❌ Change `color-scheme` to `dark` only — all tools support both modes
 
 ---
 
 ## Detailed Documentation
 
-- Token architecture & naming: see `shared/tokens.css` file header
-- Layer stack rationale: see `shared/base.css` file header
-- Component API: see `shared/components.css` file header
-- Full technical decisions: see `DESIGN_SYSTEM_PLAN.md`
+- Full visual spec and design rationale: `DESIGN.md`
+- Token architecture: `shared/tokens.css` file header
+- Layer stack: `shared/base.css` file header
+- Component API: `shared/components.css` file header

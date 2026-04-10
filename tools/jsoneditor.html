@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <title>JSON Editor</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../shared/tokens.css">
     <link rel="stylesheet" href="../shared/base.css">
     <link rel="stylesheet" href="../shared/components.css">
     <style>
+        :root {
+            --modal-overlay: rgba(32, 29, 29, 0.75);
+            --diff-added-bg: rgba(48, 209, 88, 0.15);
+            --diff-removed-bg: rgba(255, 59, 48, 0.15);
+        }
+
         body {
             font-family: var(--font-ui);
             background: var(--color-bg);
@@ -187,13 +190,13 @@
             margin-left: 20px;
         }
 
-        /* JSON syntax colors — preserved as literal hex (VSCode token standard) */
-        .tree-key     { color: #9cdcfe; }
-        .tree-string  { color: #ce9178; }
-        .tree-number  { color: #b5cea8; }
-        .tree-boolean { color: #569cd6; }
-        .tree-null    { color: #569cd6; }
-        .tree-bracket { color: #ffd700; }
+        /* JSON syntax colors */
+        .tree-key     { color: var(--color-syntax-kw); }
+        .tree-string  { color: var(--color-syntax-str); }
+        .tree-number  { color: var(--color-syntax-num); }
+        .tree-boolean { color: var(--color-syntax-tp); }
+        .tree-null    { color: var(--color-syntax-tp); }
+        .tree-bracket { color: var(--color-syntax-attr); }
 
         .tree-toggle {
             cursor: pointer;
@@ -250,7 +253,7 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: rgba(0,0,0,0.7);
+            background: var(--modal-overlay);
             display: none;
             justify-content: center;
             align-items: center;
@@ -267,7 +270,6 @@
             padding: 25px;
             max-width: 500px;
             width: 90%;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
         }
 
         .modal h3 {
@@ -302,7 +304,6 @@
             border-radius: var(--radius-control);
             padding: 5px 0;
             min-width: 150px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
             z-index: 1000;
             display: none;
         }
@@ -347,7 +348,6 @@
             padding: 12px 20px;
             border-radius: var(--radius-control);
             margin-bottom: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
             animation: slideIn 0.3s ease;
             border-left: 4px solid var(--color-accent);
         }
@@ -427,13 +427,13 @@
             word-break: break-word;
         }
 
-        /* JSON syntax colors — preserved as literal hex (VSCode token standard) */
-        .json-key     { color: #9cdcfe; }
-        .json-string  { color: #ce9178; }
-        .json-number  { color: #b5cea8; }
-        .json-boolean { color: #569cd6; }
-        .json-null    { color: #569cd6; }
-        .json-bracket { color: #ffd700; }
+        /* JSON syntax colors */
+        .json-key     { color: var(--color-syntax-kw); }
+        .json-string  { color: var(--color-syntax-str); }
+        .json-number  { color: var(--color-syntax-num); }
+        .json-boolean { color: var(--color-syntax-tp); }
+        .json-null    { color: var(--color-syntax-tp); }
+        .json-bracket { color: var(--color-syntax-attr); }
         .json-colon   { color: var(--color-text); }
         .json-comma   { color: var(--color-text); }
 
@@ -452,11 +452,11 @@
 
         /* Diff view */
         .diff-added {
-            background: rgba(46, 160, 67, 0.2);
+            background: var(--diff-added-bg);
         }
 
         .diff-removed {
-            background: rgba(248, 81, 73, 0.2);
+            background: var(--diff-removed-bg);
         }
 
         /* Schema validation indicator */
@@ -484,6 +484,7 @@
 <body>
     <div class="header">
         <span class="header-title">JSON Editor</span>
+        <button class="theme-toggle" id="theme-toggle">light</button>
     </div>
 
     <div class="toolbar">
@@ -932,9 +933,9 @@
                 const headers = [...new Set(currentJSON.flatMap(item => Object.keys(item || {})))];
                 
                 let html = '<table style="width: 100%; border-collapse: collapse; font-size: 13px;">';
-                html += '<thead><tr style="background: #2d2d2d;">';
+                html += '<thead><tr style="background: var(--color-bg-panel);">';
                 headers.forEach(h => {
-                    html += `<th style="padding: 10px; border: 1px solid #3c3c3c; text-align: left;">${escapeHtml(h)}</th>`;
+                    html += `<th style="padding: 10px; border: 1px solid var(--color-border); text-align: left;">${escapeHtml(h)}</th>`;
                 });
                 html += '</tr></thead><tbody>';
                 
@@ -942,7 +943,7 @@
                     html += '<tr>';
                     headers.forEach(h => {
                         const val = item && item[h] !== undefined ? JSON.stringify(item[h]) : '';
-                        html += `<td style="padding: 10px; border: 1px solid #3c3c3c;">${escapeHtml(val)}</td>`;
+                        html += `<td style="padding: 10px; border: 1px solid var(--color-border);">${escapeHtml(val)}</td>`;
                     });
                     html += '</tr>';
                 });
@@ -950,7 +951,7 @@
                 html += '</tbody></table>';
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color: #888; padding: 20px;">Table view works best with arrays of objects.</p>';
+                container.innerHTML = '<p style="color: var(--color-text-muted); padding: 20px;">Table view works best with arrays of objects.</p>';
             }
         }
 
@@ -1376,6 +1377,22 @@
                 };
                 reader.readAsText(file);
             }
+        });
+
+        (function() {
+            var saved = localStorage.getItem('theme');
+            var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            var theme = saved || preferred;
+            document.documentElement.setAttribute('data-theme', theme);
+            var btn = document.getElementById('theme-toggle');
+            if (btn) btn.textContent = theme === 'dark' ? 'light' : 'dark';
+        })();
+        document.getElementById('theme-toggle') && document.getElementById('theme-toggle').addEventListener('click', function() {
+            var current = document.documentElement.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            this.textContent = next === 'dark' ? 'light' : 'dark';
         });
     </script>
 </body>

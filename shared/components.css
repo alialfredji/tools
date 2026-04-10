@@ -1,17 +1,17 @@
 /* =============================================================
    shared/components.css — Shared UI Components
-   Dev Tools Suite · VSCode Dark Modern theme
-   ─────────────────────────────────────────────────────────────
+   OpenCode-inspired design system · Dev Tools Suite
    Depends on shared/tokens.css + shared/base.css being loaded.
-   All colors use semantic tokens from tokens.css — no hardcoded hex.
+   All colors use semantic tokens — no hardcoded hex.
 
-   Pre-approved component groups (6 total):
+   Components:
      1. .btn + variants
      2. .app-header
      3. .upload-zone
      4. Form inputs
      5. .toast
-     6. Scrollbar (in base.css)
+     6. .tabs
+     7. .theme-toggle
    ============================================================= */
 
 @layer components {
@@ -23,19 +23,21 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 4px var(--space-5);
   border-radius: var(--radius-control);
   border: 1px solid transparent;
   font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-relaxed);
   cursor: pointer;
   user-select: none;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 0.1s, border-color 0.1s, color 0.1s, opacity 0.1s;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+              color var(--transition-fast), opacity var(--transition-fast);
 }
 
 .btn:disabled,
@@ -45,44 +47,67 @@
   pointer-events: none;
 }
 
-.btn-primary {
-  background: var(--color-accent-bg);
-  color: var(--color-text);
-  border-color: var(--color-accent-bg);
+.btn-primary,
+.btn {
+  background: var(--color-warm-950);
+  color: var(--color-warm-100);
+  border-color: var(--color-border-strong);
 }
-.btn-primary:hover:not(:disabled) {
-  background: var(--color-accent-bg-hover);
-  border-color: var(--color-accent-bg-hover);
+
+.btn-primary:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  background: var(--color-warm-900);
+  border-color: var(--color-border-strong);
+}
+
+.btn-primary:active:not(:disabled),
+.btn:active:not(:disabled) {
+  background: var(--color-warm-850);
+}
+
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn {
+  background: var(--color-warm-950);
+  color: var(--color-warm-100);
+  border-color: var(--color-border-strong);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-border-strong);
 }
+
 .btn-secondary:hover:not(:disabled) {
   background: var(--color-bg-hover);
-  border-color: var(--color-border-light);
+  border-color: var(--color-border-strong);
 }
 
 .btn-danger {
   background: var(--color-error);
-  color: white;
+  color: var(--color-warm-100);
   border-color: var(--color-error);
 }
+
 .btn-danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-error) 85%, black);
-  border-color: color-mix(in srgb, var(--color-error) 85%, black);
+  background: var(--color-error-hover);
+  border-color: var(--color-error-hover);
+}
+
+.btn-danger:active:not(:disabled) {
+  background: var(--color-error-active);
+  border-color: var(--color-error-active);
 }
 
 .btn-success {
   background: var(--color-success);
-  color: var(--color-bg);
+  color: var(--color-warm-950);
   border-color: var(--color-success);
 }
+
 .btn-success:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-success) 85%, black);
-  border-color: color-mix(in srgb, var(--color-success) 85%, black);
+  background: var(--color-success-hover);
+  border-color: var(--color-success-hover);
 }
 
 .btn-ghost {
@@ -90,9 +115,17 @@
   color: var(--color-text-secondary);
   border-color: transparent;
 }
+
 .btn-ghost:hover:not(:disabled) {
   background: var(--color-bg-hover);
   color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-sm {
+  padding: 2px var(--space-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
 }
 
 
@@ -101,24 +134,26 @@
    ============================================================ */
 
 .app-header {
-  height: 44px;
+  height: var(--header-height);
   background: var(--color-bg-panel);
   border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  gap: 12px;
+  padding: 0 var(--space-4);
+  gap: var(--space-3);
   flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text);
 }
 
 .app-header a {
   color: var(--color-text-secondary);
   text-decoration: none;
-  font-size: 12px;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
 }
+
 .app-header a:hover {
   color: var(--color-text);
 }
@@ -129,16 +164,16 @@
    ============================================================ */
 
 .upload-zone {
-  border: 2px dashed var(--color-border);
+  border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-control);
-  padding: 2rem;
+  padding: var(--space-8);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
   color: var(--color-text-secondary);
   text-align: center;
   width: 100%;
@@ -173,15 +208,16 @@ input[type="url"],
 input[type="search"],
 select,
 textarea {
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-surface-input);
+  color: var(--color-text-on-input);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-input);
   font-family: var(--font-ui);
-  font-size: 12px;
-  padding: 5px 8px;
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-regular);
+  padding: var(--space-2) var(--space-5);
   outline: none;
-  transition: border-color 0.1s;
+  transition: border-color var(--transition-fast);
 }
 
 input[type="text"]:focus,
@@ -217,16 +253,16 @@ textarea:disabled {
 textarea {
   resize: vertical;
   min-height: 80px;
-  line-height: 1.5;
+  line-height: var(--line-height-standard);
 }
 
 select {
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23858585' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239a9898' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 8px center;
-  padding-right: 24px;
+  background-position: right var(--space-2) center;
+  padding-right: var(--space-6);
 }
 
 
@@ -236,20 +272,20 @@ select {
 
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: var(--space-6);
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  transform: translateX(-50%) translateY(var(--space-2));
   background: var(--color-bg-panel);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  padding: 8px 16px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-4);
   font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: opacity var(--transition), transform var(--transition);
   z-index: var(--z-toast);
   white-space: nowrap;
 }
@@ -261,7 +297,67 @@ select {
 
 
 /* ============================================================
-   6. Scrollbar — defined in base.css, not duplicated here
+   6. TABS
    ============================================================ */
+
+.tabs__list {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabs__tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tabs__tab:hover {
+  color: var(--color-text);
+}
+
+.tabs__tab.is-active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-border-tab);
+}
+
+.tabs__panel {
+  padding: var(--space-4) 0;
+}
+
+
+/* ============================================================
+   7. THEME TOGGLE
+   ============================================================ */
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  padding: 4px var(--space-2);
+  transition: color var(--transition-fast), background var(--transition-fast);
+  user-select: none;
+}
+
+.theme-toggle:hover {
+  color: var(--color-text);
+  background: var(--color-bg-hover);
+}
+
 
 } /* end @layer components */

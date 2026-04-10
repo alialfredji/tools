@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <title>Structured PDF to MD</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../shared/tokens.css">
     <link rel="stylesheet" href="../shared/base.css">
     <link rel="stylesheet" href="../shared/components.css">
     <style>
+        :root {
+            --local-overlay-bg: rgba(32, 29, 29, 0.85);
+        }
+
         html, body {
             height: 100%;
             overflow: hidden;
@@ -50,10 +51,10 @@
         .badge {
             background: var(--color-bg-active);
             color: var(--color-accent);
-            padding: 2px 8px;
-            border-radius: var(--radius-badge);
-            font-size: 0.75rem;
-            font-weight: 600;
+            padding: 2px var(--space-2);
+            border-radius: var(--radius-control);
+            font-size: var(--font-size-caption);
+            font-weight: var(--font-weight-bold);
         }
 
         /* Main Grid */
@@ -76,12 +77,12 @@
         }
 
         .upload-box {
-            border: 2px dashed var(--color-border);
-            border-radius: var(--radius-card);
+            border: 1px dashed var(--color-border-strong);
+            border-radius: var(--radius-control);
             padding: 2rem 1rem;
             text-align: center;
             cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color var(--transition-fast), background var(--transition-fast);
             background: var(--color-bg);
         }
 
@@ -136,12 +137,12 @@
 
         textarea {
             flex: 1;
-            padding: 1.5rem;
+            padding: var(--space-5);
             border: 1px solid var(--color-border);
-            border-radius: var(--radius-card);
+            border-radius: var(--radius-control);
             font-family: var(--font-mono);
-            font-size: 0.9rem;
-            line-height: 1.6;
+            font-size: var(--font-size-caption);
+            line-height: var(--line-height-standard);
             resize: none;
             outline: none;
             background: var(--color-bg-panel);
@@ -154,15 +155,15 @@
         .overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: var(--local-overlay-bg);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 50;
+            z-index: var(--z-overlay);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s;
+            transition: opacity var(--transition);
             color: var(--color-text);
         }
         .overlay.visible { opacity: 1; pointer-events: all; }
@@ -170,7 +171,7 @@
         .spinner {
             width: 40px;
             height: 40px;
-            border: 4px solid var(--color-border);
+            border: 2px solid var(--color-border-strong);
             border-top-color: var(--color-accent);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
@@ -182,7 +183,10 @@
 
 <nav>
     <div class="logo">Struct<span>PDF</span> <div class="badge">AI Ready</div></div>
-    <a href="#" style="color: var(--color-text-secondary); text-decoration: none; font-size: 0.9rem;">Simple Tool</a>
+    <div style="display:flex;align-items:center;gap:var(--space-3);">
+        <a href="#" style="color: var(--color-text-secondary); text-decoration: none; font-size: var(--font-size-caption);">Simple Tool</a>
+        <button class="theme-toggle" id="theme-toggle">light</button>
+    </div>
 </nav>
 
 <main>
@@ -379,6 +383,23 @@
         a.click();
     });
 
+</script>
+<script>
+    (function() {
+        var saved = localStorage.getItem('theme');
+        var preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        var theme = saved || preferred;
+        document.documentElement.setAttribute('data-theme', theme);
+        var btn = document.getElementById('theme-toggle');
+        if (btn) btn.textContent = theme === 'dark' ? 'light' : 'dark';
+    })();
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+        var current = document.documentElement.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        this.textContent = next === 'dark' ? 'light' : 'dark';
+    });
 </script>
 </body>
 </html>
