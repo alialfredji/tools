@@ -25,16 +25,18 @@ A collection of standalone developer utility tools. Each tool is a **single vani
 ## Design System
 
 ### North Star
-**OpenCode-inspired warm monospace aesthetic** — see `DESIGN.md` for the full specification. Every color traces back to a token in `shared/tokens.css`. No hardcoded hex values outside that file.
+**Warp-inspired warm dark aesthetic** — see `DESIGN.md` for the full specification. Every color traces back to a token in `shared/tokens.css`. No hardcoded hex values outside that file.
 
-### Font
-**Berkeley Mono is the sole typeface — monospace everywhere.**
+### Fonts
 
-| Use | Family |
-|-----|--------|
-| All text — headings, body, buttons, code, labels | `'Berkeley Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace` |
+Two font roles — do not swap them:
 
-No Google Fonts. The font stack is defined in `--font-family-mono` in `shared/tokens.css` and aliased to both `--font-ui` and `--font-mono`. Do not add any `<link>` tags for fonts.
+| Role | Family | Token |
+|------|--------|-------|
+| UI text — headings, body, buttons, labels, nav | `system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif` | `var(--font-ui)` |
+| Code / terminal — `<code>`, `<pre>`, `<kbd>`, monospace displays | `'Berkeley Mono', 'IBM Plex Mono', ui-monospace, ...` | `var(--font-mono)` |
+
+No Google Fonts. Both stacks are defined in `shared/tokens.css`. Do not add any `<link>` tags for fonts.
 
 ### Light/Dark Mode
 All tools support both themes. The active theme is set via `data-theme="dark"` or `data-theme="light"` on the `<html>` element. Semantic tokens in `shared/tokens.css` provide different values per theme.
@@ -93,7 +95,7 @@ These rules are absolute. Do not deviate.
 
 1. **Never hardcode a color hex, rgb(), or rgba() value** outside of `shared/tokens.css`. Use semantic tokens: `var(--color-bg)`, `var(--color-text)`, etc. Exception: RGBA values needed inside CSS functions (e.g. `radial-gradient`) that can't use custom properties may be stored in tool-local CSS variables prefixed `--local-*`.
 
-2. **Never modify primitive tokens** (`--color-warm-*`, `--color-blue-*`, etc.). To adjust color intent, change a semantic token or add one.
+2. **Never modify primitive tokens** (`--color-warp-*`, `--color-blue-*`, etc.). To adjust color intent, change a semantic token or add one.
 
 3. **Never use `!important`** except inside `@layer reset` (where it is already present).
 
@@ -101,8 +103,8 @@ These rules are absolute. Do not deviate.
 
 5. **Always use semantic tokens** in component and layout CSS, not primitive tokens:
    - ✅ `color: var(--color-text-secondary);`
-   - ❌ `color: var(--color-warm-700);`
-   - ❌ `color: #9a9898;`
+   - ❌ `color: var(--color-warp-500);`
+   - ❌ `color: #868584;`
 
 6. **Always load shared CSS in order**: `tokens.css` → `base.css` → `components.css` → tool `<style>`.
 
@@ -112,11 +114,13 @@ These rules are absolute. Do not deviate.
 
 9. **For `fake-tweet.html` preview area**: the tweet card has isolated Twitter-accurate styles that must NOT inherit from the design system.
 
-10. **No shadows anywhere.** The design is intentionally flat — no `box-shadow`, no `filter: drop-shadow`, no `backdrop-filter`. Depth is communicated through borders and background color shifts only.
+10. **No shadows anywhere.** The design is intentionally flat — no `box-shadow`, no `filter: drop-shadow`, no `backdrop-filter`. Depth is communicated through semi-transparent borders and background color shifts only.
 
-11. **Border radius is 4px everywhere, 6px for inputs only.** Never use pills (`9999px`), large radii (`12px+`), or per-element radii outside these two values.
+11. **Border radius scale**: `4px` for buttons/containers/badges, `6px` for inputs, `8px` for cards/images, `12px` for large containers, `50px` for pill CTAs. Use the provided radius tokens — do not invent per-element values.
 
-12. **Every new tool must include the theme toggle** (see "Light/Dark Mode" above).
+12. **Typography weight**: Use `var(--font-weight-regular)` (400) for almost all text. Use `var(--font-weight-medium)` (500) for buttons, card titles, and emphasis only. Never use `var(--font-weight-bold)` (700) for UI — Warp's design avoids bold weight entirely.
+
+13. **Every new tool must include the theme toggle** (see "Light/Dark Mode" above).
 
 ---
 
@@ -136,28 +140,32 @@ Un-layered styles beat all layered styles. Use for emergency one-offs only.
 
 ```css
 /* Backgrounds */
-var(--color-bg)           /* main canvas */
+var(--color-bg)           /* main canvas — Deep Void warm near-black */
 var(--color-bg-panel)     /* sidebar / panel / card */
 var(--color-bg-toolbar)   /* top bar */
 var(--color-bg-hover)     /* hover state */
 var(--color-bg-active)    /* selected / active */
 
 /* Text */
-var(--color-text)           /* primary body text */
-var(--color-text-secondary) /* labels, captions */
-var(--color-text-muted)     /* placeholders, disabled */
-var(--color-text-link)      /* links */
+var(--color-text)           /* Warm Parchment (#faf9f6) — primary */
+var(--color-text-secondary) /* Stone Gray (#868584) — labels, captions */
+var(--color-text-muted)     /* Stone Gray — placeholders, disabled */
+var(--color-text-link)      /* Muted Purple (#666469) — underlined links */
 var(--color-text-on-input)  /* text inside inputs */
 
-/* Borders */
-var(--color-border)         /* default subtle warm border */
-var(--color-border-strong)  /* container outlines */
-var(--color-border-focus)   /* focus ring */
+/* Borders (Mist — semi-transparent warm light) */
+var(--color-border)         /* rgba(226,226,226,0.35) — default mist border */
+var(--color-border-strong)  /* same mist — no hard outlines in Warp system */
+var(--color-border-focus)   /* focus ring — accent blue */
 
 /* Interactive */
 var(--color-accent)          /* primary blue (#007aff) */
 var(--color-accent-hover)    /* blue hover */
 var(--color-accent-active)   /* blue active */
+
+/* Buttons */
+var(--color-btn-bg)          /* Earth Gray (#353534) — button background */
+var(--color-btn-text)        /* Ash Gray (#afaeac) — button text */
 
 /* Status */
 var(--color-success)  var(--color-success-hover)
@@ -174,8 +182,8 @@ var(--color-syntax-tp)   /* types */
 var(--color-syntax-attr) /* attributes */
 
 /* Fonts */
-var(--font-ui)    /* Berkeley Mono stack — all text */
-var(--font-mono)  /* Berkeley Mono stack — same font */
+var(--font-ui)    /* system sans-serif — all UI text */
+var(--font-mono)  /* Berkeley Mono — code/terminal only */
 
 /* Spacing (8px base grid) */
 var(--space-2)  /* 8px  */  var(--space-4)  /* 16px */
@@ -185,11 +193,13 @@ var(--space-8)  /* 32px */  var(--space-12) /* 48px */
 /* Radius */
 var(--radius-control)  /* 4px — buttons, containers, badges */
 var(--radius-input)    /* 6px — inputs only */
+var(--radius-card)     /* 8px — cards, images */
+var(--radius-large)    /* 12px — large containers */
+var(--radius-pill)     /* 50px — pill CTAs */
 
 /* Typography */
-var(--font-weight-regular)  /* 400 */
-var(--font-weight-medium)   /* 500 — links, buttons, nav */
-var(--font-weight-bold)     /* 700 — headings */
+var(--font-weight-regular)  /* 400 — dominant, nearly all text */
+var(--font-weight-medium)   /* 500 — buttons, card titles, emphasis */
 var(--line-height-tight)    /* 1.00 — interactive elements */
 var(--line-height-standard) /* 1.50 — body text, headings */
 var(--line-height-relaxed)  /* 2.00 — captions, button text */
@@ -201,7 +211,8 @@ var(--line-height-relaxed)  /* 2.00 — captions, button text */
 
 ```html
 <!-- Buttons -->
-<button class="btn">primary dark fill</button>
+<button class="btn">primary — Earth Gray fill, Ash Gray text</button>
+<button class="btn btn-pill">pill CTA — 50px radius</button>
 <button class="btn btn-secondary">outline secondary</button>
 <button class="btn btn-danger">danger red</button>
 <button class="btn btn-success">success green</button>
@@ -209,14 +220,14 @@ var(--line-height-relaxed)  /* 2.00 — captions, button text */
 <button class="btn btn-sm">small size modifier</button>
 <button class="theme-toggle" id="theme-toggle">light</button>
 
-<!-- Form inputs (light bg, warm border, 6px radius) -->
+<!-- Form inputs (Warp: dark bg in dark mode, mist border, 6px radius) -->
 <input type="text" placeholder="...">
 <textarea>...</textarea>
 <select>...</select>
 
 <!-- Header -->
 <header class="app-header">
-  <span style="font-weight:var(--font-weight-bold);">Title</span>
+  <span style="font-weight:var(--font-weight-medium);">Title</span>
   <div style="flex:1"></div>
   <button class="theme-toggle" id="theme-toggle">light</button>
 </header>
@@ -245,11 +256,12 @@ var(--line-height-relaxed)  /* 2.00 — captions, button text */
 
 ## What NOT to do
 
-- ❌ Add Google Fonts or any font `<link>` tags — Berkeley Mono stack is in tokens.css
+- ❌ Add Google Fonts or any font `<link>` tags — font stacks are in tokens.css
 - ❌ Hardcode any color value outside `shared/tokens.css`
 - ❌ Use shadows (`box-shadow`, `drop-shadow`, `backdrop-filter`)
-- ❌ Use border radius > 6px (no pills, no `radius-full`, no large radii)
+- ❌ Use border radius values not in the token scale (4/6/8/12/50px)
 - ❌ Use `!important` outside `@layer reset`
+- ❌ Use `font-weight: 700` or `var(--font-weight-bold)` in UI — use medium (500) instead
 - ❌ Create per-tool `.css` files (inline `<style>` only unless >200 lines)
 - ❌ Wrap tool-specific `<style>` in `@layer base` or `@layer components`
 - ❌ Reference Twitter/X brand colors outside `.tweet-card` in `fake-tweet.html`

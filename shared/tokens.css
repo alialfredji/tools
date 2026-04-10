@@ -1,5 +1,5 @@
 /* =============================================================================
-   DESIGN TOKENS — OpenCode-inspired warm monospace design system
+   DESIGN TOKENS — Warp-inspired warm dark design system
    shared/tokens.css
 
    Three-tier hierarchy:
@@ -12,9 +12,10 @@
      - Light theme:         ([data-theme="light"] on <html>)
      - Use semantic tokens everywhere. Never hardcode hex outside this file.
 
-   Font:
-     Berkeley Mono is the sole typeface — monospace everywhere.
-     No Google Fonts. Font stack falls back gracefully.
+   Fonts:
+     UI text:  system-ui sans-serif (Matter-inspired — geometric, approachable)
+     Code:     Berkeley Mono (sole monospace — terminal/code display)
+     No Google Fonts. Stacks fall back gracefully.
    ============================================================================= */
 
 @layer tokens {
@@ -25,83 +26,90 @@
   --------------------------------------------------------------------------- */
   :root {
 
-    /* --- Color: OpenCode Warm Darks --- */
-    --color-warm-950:  #201d1d;   /* primary dark, buttons, page bg (dark mode) */
-    --color-warm-900:  #302c2c;   /* elevated surface (dark mode)               */
-    --color-warm-850:  #3a3535;   /* slightly lighter surface                   */
-    --color-warm-800:  #646262;   /* border outline, interactive rings          */
-    --color-warm-700:  #9a9898;   /* mid gray — secondary text, tab borders     */
-    --color-warm-600:  #6e6e73;   /* muted text, disabled, placeholders         */
-    --color-warm-550:  #424245;   /* secondary text on light backgrounds        */
+    /* --- Color: Warp Warm Darks --- */
+    --color-warp-950: #1c1a18;   /* Deep Void — page bg, warmest near-black       */
+    --color-warp-900: #242220;   /* Surface — panels, cards                       */
+    --color-warp-850: #2e2c29;   /* Elevated surface — dropdowns, hover bg        */
+    --color-warp-800: #353534;   /* Earth Gray — button backgrounds               */
+    --color-warp-700: #454545;   /* Dark Charcoal — border reference              */
+    --color-warp-600: #666469;   /* Muted Purple — links, tertiary text           */
+    --color-warp-500: #868584;   /* Stone Gray — secondary text                   */
+    --color-warp-400: #afaeac;   /* Ash Gray — body text, button text             */
 
-    /* --- Color: OpenCode Warm Lights --- */
-    --color-warm-100:  #fdfcfc;   /* primary text on dark, button text          */
-    --color-warm-150:  #f8f7f7;   /* input backgrounds                          */
-    --color-warm-200:  #f1eeee;   /* light mode surface                         */
+    /* --- Color: Warp Warm Lights --- */
+    --color-warp-100: #faf9f6;   /* Warm Parchment — primary text on dark         */
+    --color-warp-150: #f0eee9;   /* Light panel bg                                */
+    --color-warp-200: #e8e5e0;   /* Light mode surface                            */
+
+    /* --- Color: Warp Mist surfaces --- */
+    --color-warp-frosted: rgba(255, 255, 255, 0.04);  /* ultra-subtle overlay      */
 
     /* --- Color: Accent Blue (Apple HIG) --- */
-    --color-blue-500:  #007aff;   /* primary accent                             */
-    --color-blue-600:  #0056b3;   /* hover                                      */
-    --color-blue-700:  #004085;   /* active / pressed                           */
+    --color-blue-500:  #007aff;   /* primary accent                               */
+    --color-blue-600:  #0056b3;   /* hover                                        */
+    --color-blue-700:  #004085;   /* active / pressed                             */
 
     /* --- Color: Danger Red (Apple HIG) --- */
-    --color-red-500:   #ff3b30;   /* error, destructive                         */
-    --color-red-600:   #d70015;   /* danger hover                               */
-    --color-red-700:   #a50011;   /* danger active                              */
+    --color-red-500:   #ff3b30;   /* error, destructive                           */
+    --color-red-600:   #d70015;   /* danger hover                                 */
+    --color-red-700:   #a50011;   /* danger active                                */
 
     /* --- Color: Success Green (Apple HIG) --- */
-    --color-green-500: #30d158;   /* success states                             */
-    --color-green-600: #25a244;   /* success hover                              */
+    --color-green-500: #30d158;   /* success states                               */
+    --color-green-600: #25a244;   /* success hover                                */
 
     /* --- Color: Warning Orange (Apple HIG) --- */
-    --color-orange-500: #ff9f0a;  /* warning states                             */
-    --color-orange-600: #cc7f08;  /* warning hover                              */
-    --color-orange-700: #995f06;  /* warning active                             */
+    --color-orange-500: #ff9f0a;  /* warning states                               */
+    --color-orange-600: #cc7f08;  /* warning hover                                */
+    --color-orange-700: #995f06;  /* warning active                               */
 
-    /* --- Color: Borders --- */
-    --color-border-warm:    rgba(15, 0, 0, 0.12);  /* default — warm transparent */
-    --color-border-tab:     #9a9898;                /* tab underline indicator    */
-    --color-border-outline: #646262;                /* container outlines         */
+    /* --- Syntax highlighting (Warp warm palette) --- */
+    --color-syntax-keyword:   #ff9f0a;   /* keywords  — warm orange               */
+    --color-syntax-string:    #30d158;   /* strings   — green                     */
+    --color-syntax-number:    #007aff;   /* numbers   — blue                      */
+    --color-syntax-comment:   #666469;   /* comments  — muted purple, warm        */
+    --color-syntax-function:  #faf9f6;   /* functions — warm parchment            */
+    --color-syntax-type:      #afaeac;   /* types     — ash gray                  */
+    --color-syntax-attribute: #ff3b30;   /* attributes — red                      */
+    --color-syntax-variable:  #afaeac;   /* variables — ash gray                  */
 
-    /* --- Syntax highlighting (warm monospace palette) --- */
-    --color-syntax-keyword:   #ff9f0a;   /* keywords  — orange                  */
-    --color-syntax-string:    #30d158;   /* strings   — green                   */
-    --color-syntax-number:    #007aff;   /* numbers   — blue                    */
-    --color-syntax-comment:   #6e6e73;   /* comments  — muted                   */
-    --color-syntax-function:  #fdfcfc;   /* functions — primary light            */
-    --color-syntax-type:      #9a9898;   /* types     — mid gray                */
-    --color-syntax-attribute: #ff3b30;   /* attributes — red                    */
-    --color-syntax-variable:  #9a9898;   /* variables — mid gray                */
-
-    /* --- Typography: Font family (Berkeley Mono, single stack) --- */
+    /* --- Typography: Font families --- */
+    /* UI text: system-ui sans-serif (Matter-inspired geometric warmth)            */
+    --font-family-sans: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    /* Code/terminal: Berkeley Mono (sole monospace)                               */
     --font-family-mono: 'Berkeley Mono', 'IBM Plex Mono', ui-monospace,
                         SFMono-Regular, Menlo, Monaco, Consolas,
                         'Liberation Mono', 'Courier New', monospace;
 
     /* --- Typography: Font sizes --- */
-    --font-size-caption:  0.875rem;  /* 14px — footnotes, metadata              */
-    --font-size-body:     1rem;      /* 16px — standard body                    */
-    --font-size-h2:       1rem;      /* 16px — section titles (bold)            */
-    --font-size-h1:       2.375rem;  /* 38px — hero headlines                   */
+    --font-size-micro:   0.6875rem;  /* 11px — smallest elements                 */
+    --font-size-small:   0.75rem;    /* 12px — uppercase micro-labels, 2.4px ls  */
+    --font-size-caption: 0.875rem;   /* 14px — uppercase labels, 1.4px ls        */
+    --font-size-body:    1rem;       /* 16px — nav, UI, buttons                  */
+    --font-size-lg:      1.125rem;   /* 18px — standard body paragraphs         */
+    --font-size-xl:      1.25rem;    /* 20px — body large, primary body          */
+    --font-size-2xl:     1.5rem;     /* 24px — body heading                      */
+    --font-size-h2:      1rem;       /* 16px — section titles                    */
+    --font-size-h1:      2.375rem;   /* 38px — hero headlines                    */
 
     /* --- Typography: Font weights --- */
-    --font-weight-regular: 400;
-    --font-weight-medium:  500;
-    --font-weight-bold:    700;
+    --font-weight-regular: 400;   /* dominant — nearly all text (Warp principle)  */
+    --font-weight-medium:  500;   /* emphasis only — buttons, card titles         */
+    --font-weight-bold:    700;   /* reserved — avoid in UI per Warp philosophy   */
 
     /* --- Typography: Line heights --- */
-    --line-height-tight:   1.00;  /* compact labels, tabs, interactive elements */
-    --line-height-standard: 1.50; /* headings, body text                        */
-    --line-height-relaxed: 2.00;  /* captions, footnotes, button text           */
+    --line-height-tight:    1.00;  /* interactive elements, tight labels          */
+    --line-height-standard: 1.50;  /* body text, headings                         */
+    --line-height-relaxed:  2.00;  /* captions, footnotes, button text            */
 
     /* --- Spacing (8px base grid) --- */
     --space-px:   1px;
     --space-0-5:  0.125rem;  /* 2px  */
-    --space-1:    0.25rem;   /* 4px  — micro adjustments                       */
-    --space-2:    0.5rem;    /* 8px  — base unit                               */
+    --space-1:    0.25rem;   /* 4px  */
+    --space-2:    0.5rem;    /* 8px  — base unit                                  */
     --space-3:    0.75rem;   /* 12px */
     --space-4:    1rem;      /* 16px */
-    --space-5:    1.25rem;   /* 20px — input/button padding                    */
+    --space-5:    1.25rem;   /* 20px */
     --space-6:    1.5rem;    /* 24px */
     --space-8:    2rem;      /* 32px */
     --space-10:   2.5rem;    /* 40px */
@@ -110,16 +118,20 @@
     --space-20:   5rem;      /* 80px */
     --space-24:   6rem;      /* 96px */
 
-    /* --- Border radius --- */
-    --radius-default: 4px;   /* buttons, containers, badges — everywhere       */
-    --radius-input:   6px;   /* form inputs only — the most generous           */
+    /* --- Border radius (Warp scale) --- */
+    --radius-sm:      4px;   /* small interactive elements, buttons, badges       */
+    --radius-default: 4px;   /* base — alias for sm                               */
+    --radius-input:   6px;   /* form inputs only                                  */
+    --radius-card:    8px;   /* images, standard cards                            */
+    --radius-large:   12px;  /* feature cards, large image containers             */
+    --radius-pill:    50px;  /* pill CTAs, segmented controls                     */
     --radius-none:    0;
 
     /* --- Border widths --- */
     --border-width-thin:   1px;
     --border-width-medium: 2px;
 
-    /* --- Shadows: intentionally none — flat terminal aesthetic --- */
+    /* --- Shadows: none — depth via semi-transparent borders and opacity --- */
     --shadow-none: none;
 
     /* --- Z-index --- */
@@ -132,7 +144,7 @@
     --z-toast:   400;
     --z-tooltip: 500;
 
-    /* --- Transitions (minimal, terminal-inspired) --- */
+    /* --- Transitions (minimal, calm) --- */
     --duration-fast:   100ms;
     --duration-normal: 150ms;
     --ease-default:    ease;
@@ -149,38 +161,44 @@
   [data-theme="dark"] {
 
     /* --- Backgrounds --- */
-    --color-bg:           var(--color-warm-950);   /* page canvas               */
-    --color-bg-panel:     var(--color-warm-900);   /* sidebar, panels, cards    */
-    --color-bg-toolbar:   var(--color-warm-900);   /* top bar                   */
-    --color-bg-elevated:  var(--color-warm-850);   /* dropdowns, popovers       */
-    --color-bg-hover:     var(--color-warm-900);   /* hover state               */
-    --color-bg-active:    var(--color-warm-850);   /* selected / active         */
+    --color-bg:           var(--color-warp-950);   /* Deep Void page canvas         */
+    --color-bg-panel:     var(--color-warp-900);   /* sidebar, panels, cards        */
+    --color-bg-toolbar:   var(--color-warp-900);   /* top bar                       */
+    --color-bg-elevated:  var(--color-warp-850);   /* dropdowns, popovers           */
+    --color-bg-hover:     var(--color-warp-850);   /* hover state                   */
+    --color-bg-active:    var(--color-warp-800);   /* selected / active             */
 
     /* --- Surfaces --- */
-    --color-surface-card:  var(--color-warm-900);
-    --color-surface-input: var(--color-warm-150);  /* inputs always light bg    */
-    --color-surface-modal: var(--color-warm-900);
+    --color-surface-card:  var(--color-warp-900);
+    --color-surface-input: var(--color-warp-850);  /* dark inputs on dark bg        */
+    --color-surface-modal: var(--color-warp-900);
 
-    /* --- Borders --- */
-    --color-border:        var(--color-border-warm);     /* default subtle       */
-    --color-border-strong: var(--color-border-outline);  /* container outlines   */
-    --color-border-focus:  var(--color-blue-500);        /* focus state          */
+    /* --- Borders (Mist — semi-transparent warm light, Warp signature) --- */
+    --color-border:        rgba(226, 226, 226, 0.35);  /* Mist Border               */
+    --color-border-strong: rgba(226, 226, 226, 0.35);  /* same — no hard outlines   */
+    --color-border-tab:    var(--color-warp-500);       /* active tab indicator      */
+    --color-border-focus:  var(--color-blue-500);       /* focus ring                */
     --color-border-error:  var(--color-red-500);
 
     /* --- Text --- */
-    --color-text:           var(--color-warm-100);   /* primary body text        */
-    --color-text-secondary: var(--color-warm-700);   /* labels, captions         */
-    --color-text-muted:     var(--color-warm-600);   /* placeholders, meta       */
-    --color-text-disabled:  var(--color-warm-600);
-    --color-text-inverse:   var(--color-warm-950);   /* text on light bg         */
-    --color-text-on-input:  var(--color-warm-950);   /* text inside inputs       */
-    --color-text-link:      var(--color-warm-100);   /* links (dark context)     */
-    --color-text-link-hover:var(--color-blue-500);   /* links on hover           */
+    --color-text:           var(--color-warp-100);   /* Warm Parchment — primary   */
+    --color-text-secondary: var(--color-warp-500);   /* Stone Gray — labels        */
+    --color-text-muted:     var(--color-warp-500);   /* Stone Gray — placeholders  */
+    --color-text-disabled:  var(--color-warp-600);   /* Muted Purple               */
+    --color-text-inverse:   var(--color-warp-950);   /* text on light bg           */
+    --color-text-on-input:  var(--color-warp-100);   /* Warm Parchment in inputs   */
+    --color-text-link:      var(--color-warp-600);   /* Muted Purple — underlined  */
+    --color-text-link-hover:var(--color-warp-100);   /* Warm Parchment on hover    */
 
     /* --- Interactive / Brand --- */
     --color-accent:          var(--color-blue-500);
     --color-accent-hover:    var(--color-blue-600);
     --color-accent-active:   var(--color-blue-700);
+
+    /* --- Button-specific (Earth Gray / Ash Gray) --- */
+    --color-btn-bg:       var(--color-warp-800);   /* #353534 Earth Gray            */
+    --color-btn-bg-hover: var(--color-warp-850);   /* slightly lighter on hover     */
+    --color-btn-text:     var(--color-warp-400);   /* #afaeac Ash Gray              */
 
     /* --- Status / Semantic --- */
     --color-success:         var(--color-green-500);
@@ -204,17 +222,17 @@
     --color-syntax-var:  var(--color-syntax-variable);
 
     /* --- Typography: semantic aliases --- */
-    --font-ui:   var(--font-family-mono);
-    --font-mono: var(--font-family-mono);
+    --font-ui:   var(--font-family-sans);   /* system sans-serif for all UI text   */
+    --font-mono: var(--font-family-mono);   /* Berkeley Mono for code/terminal     */
 
     --text-size-body:    var(--font-size-body);
     --text-size-small:   var(--font-size-caption);
     --text-size-h1:      var(--font-size-h1);
     --text-size-h2:      var(--font-size-h2);
 
-    --text-weight-normal:   var(--font-weight-regular);
-    --text-weight-emphasis: var(--font-weight-medium);
-    --text-weight-heading:  var(--font-weight-bold);
+    --text-weight-normal:   var(--font-weight-regular);   /* 400 — dominant        */
+    --text-weight-emphasis: var(--font-weight-medium);    /* 500 — emphasis only   */
+    --text-weight-heading:  var(--font-weight-medium);    /* 500 — no bold per Warp*/
 
     --text-leading-body:    var(--line-height-standard);
     --text-leading-heading: var(--line-height-standard);
@@ -222,12 +240,12 @@
     --text-leading-relaxed: var(--line-height-relaxed);
 
     /* --- Layout / Spacing semantic aliases --- */
-    --spacing-page-x:    var(--space-6);    /* 24px — page horizontal padding   */
-    --spacing-page-y:    var(--space-8);    /* 32px — page vertical padding     */
-    --spacing-section:   var(--space-12);   /* 48px — between major sections    */
-    --spacing-component: var(--space-4);    /* 16px — between components        */
-    --spacing-element:   var(--space-2);    /* 8px  — between elements          */
-    --spacing-tight:     var(--space-1);    /* 4px  — tight groupings           */
+    --spacing-page-x:    var(--space-6);    /* 24px — page horizontal padding      */
+    --spacing-page-y:    var(--space-8);    /* 32px — page vertical padding        */
+    --spacing-section:   var(--space-12);   /* 48px — between major sections       */
+    --spacing-component: var(--space-4);    /* 16px — between components           */
+    --spacing-element:   var(--space-2);    /* 8px  — between elements             */
+    --spacing-tight:     var(--space-1);    /* 4px  — tight groupings              */
 
     --max-width-content: 900px;
     --toolbar-height:    44px;
@@ -240,10 +258,11 @@
     --border-error:      var(--border-width-thin) solid var(--color-border-error);
 
     /* --- Radius: semantic aliases --- */
-    --radius-control: var(--radius-default);  /* buttons, containers            */
-    --radius-card:    var(--radius-default);  /* cards, panels                  */
-    --radius-badge:   var(--radius-default);  /* tags, badges                   */
-    --radius-modal:   var(--radius-default);  /* modals                         */
+    --radius-control: var(--radius-default);  /* 4px — buttons, containers         */
+    --radius-badge:   var(--radius-default);  /* 4px — tags, badges                */
+    --radius-modal:   var(--radius-default);  /* 4px — modals                      */
+    /* --radius-card: 8px via primitive — use directly */
+    /* --radius-pill: 50px via primitive — use directly */
 
     /* --- Shadows: none, intentional --- */
     --shadow-card:     var(--shadow-none);
@@ -263,34 +282,39 @@
   [data-theme="light"] {
 
     /* --- Backgrounds --- */
-    --color-bg:           var(--color-warm-200);   /* #f1eeee — warm light canvas */
-    --color-bg-panel:     var(--color-warm-150);   /* #f8f7f7 — panel bg          */
-    --color-bg-toolbar:   var(--color-warm-150);   /* top bar                     */
-    --color-bg-elevated:  var(--color-warm-100);   /* #fdfcfc — elevated elements */
-    --color-bg-hover:     var(--color-warm-150);   /* hover state                 */
-    --color-bg-active:    var(--color-warm-200);   /* selected / active           */
+    --color-bg:           var(--color-warp-100);   /* #faf9f6 Warm Parchment canvas */
+    --color-bg-panel:     var(--color-warp-150);   /* #f0eee9 warm panel            */
+    --color-bg-toolbar:   var(--color-warp-150);
+    --color-bg-elevated:  var(--color-warp-200);   /* #e8e5e0 elevated              */
+    --color-bg-hover:     var(--color-warp-150);
+    --color-bg-active:    var(--color-warp-200);
 
     /* --- Surfaces --- */
-    --color-surface-card:  var(--color-warm-150);
-    --color-surface-input: var(--color-warm-150);
-    --color-surface-modal: var(--color-warm-150);
+    --color-surface-card:  var(--color-warp-150);
+    --color-surface-input: var(--color-warp-150);
+    --color-surface-modal: var(--color-warp-150);
 
-    /* --- Borders --- */
-    --color-border:        var(--color-border-warm);     /* same warm transparent */
-    --color-border-strong: var(--color-border-outline);
+    /* --- Borders (warm dark semi-transparent on light bg) --- */
+    --color-border:        rgba(53, 53, 52, 0.18);
+    --color-border-strong: rgba(53, 53, 52, 0.35);
 
     /* --- Text --- */
-    --color-text:           var(--color-warm-950);   /* #201d1d dark on light    */
-    --color-text-secondary: var(--color-warm-550);   /* #424245                  */
-    --color-text-muted:     var(--color-warm-600);   /* #6e6e73                  */
-    --color-text-disabled:  var(--color-warm-600);
-    --color-text-inverse:   var(--color-warm-100);
-    --color-text-on-input:  var(--color-warm-950);
-    --color-text-link:      var(--color-warm-950);
-    --color-text-link-hover:var(--color-blue-500);
+    --color-text:           var(--color-warp-950);   /* #1c1a18 deep void on light  */
+    --color-text-secondary: var(--color-warp-500);   /* Stone Gray                  */
+    --color-text-muted:     var(--color-warp-500);
+    --color-text-disabled:  var(--color-warp-600);
+    --color-text-inverse:   var(--color-warp-100);
+    --color-text-on-input:  var(--color-warp-950);
+    --color-text-link:      var(--color-warp-600);   /* Muted Purple                */
+    --color-text-link-hover:var(--color-warp-950);
 
-    /* --- Syntax highlighting (lighter on light bg) --- */
-    --color-syntax-fn:   var(--color-warm-950);     /* functions — primary dark  */
+    /* --- Button stays dark (earth gray) on light mode — Warp's restrained CTA --- */
+    --color-btn-bg:       var(--color-warp-800);   /* #353534 stays dark            */
+    --color-btn-bg-hover: var(--color-warp-700);
+    --color-btn-text:     var(--color-warp-400);   /* Ash Gray                      */
+
+    /* --- Syntax: functions darker on light bg --- */
+    --color-syntax-fn:   var(--color-warp-950);
 
     /* --- Color scheme --- */
     color-scheme: light;

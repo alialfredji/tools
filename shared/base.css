@@ -1,6 +1,6 @@
 /* =============================================================
    shared/base.css — Reset, Element Defaults, Utilities
-   OpenCode-inspired design system · Dev Tools Suite
+   Warp-inspired warm dark design system · Dev Tools Suite
    Depends on shared/tokens.css being loaded first.
 
    Layer stack (declared here, governs all three shared files):
@@ -29,14 +29,14 @@
 
   h1 {
     font-size: var(--text-size-h1);
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-standard);
     margin: 0 0 var(--space-4) 0;
   }
 
   h2, h3, h4, h5, h6 {
     font-size: var(--text-size-h2);
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-medium);
     line-height: var(--line-height-standard);
     margin: 0 0 var(--space-2) 0;
   }
@@ -50,7 +50,7 @@
     color: var(--color-text-link);
     text-decoration: underline;
     text-underline-offset: 2px;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-regular);
     transition: color var(--transition-fast);
   }
 
@@ -92,7 +92,7 @@
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-warm-100);
+    color: var(--color-warp-100);
   }
 
   :focus-visible {

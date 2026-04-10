@@ -1,11 +1,11 @@
 /* =============================================================
    shared/components.css — Shared UI Components
-   OpenCode-inspired design system · Dev Tools Suite
+   Warp-inspired warm dark design system · Dev Tools Suite
    Depends on shared/tokens.css + shared/base.css being loaded.
    All colors use semantic tokens — no hardcoded hex.
 
    Components:
-     1. .btn + variants
+     1. .btn + variants (including .btn-pill)
      2. .app-header
      3. .upload-zone
      4. Form inputs
@@ -27,7 +27,7 @@
   gap: var(--space-1);
   padding: 4px var(--space-5);
   border-radius: var(--radius-control);
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
   font-family: var(--font-ui);
   font-size: var(--text-size-body);
   font-weight: var(--font-weight-medium);
@@ -49,43 +49,42 @@
 
 .btn-primary,
 .btn {
-  background: var(--color-warm-950);
-  color: var(--color-warm-100);
-  border-color: var(--color-border-strong);
+  background: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  border-color: var(--color-border);
 }
 
 .btn-primary:hover:not(:disabled),
 .btn:hover:not(:disabled) {
-  background: var(--color-warm-900);
-  border-color: var(--color-border-strong);
+  background: var(--color-btn-bg-hover);
+  border-color: var(--color-border);
 }
 
 .btn-primary:active:not(:disabled),
 .btn:active:not(:disabled) {
-  background: var(--color-warm-850);
+  background: var(--color-bg-active);
 }
 
-[data-theme="light"] .btn-primary,
-[data-theme="light"] .btn {
-  background: var(--color-warm-950);
-  color: var(--color-warm-100);
-  border-color: var(--color-border-strong);
+/* Pill CTA — 50px radius, restrained Warp-style primary action */
+.btn-pill {
+  border-radius: var(--radius-pill);
+  padding: 10px var(--space-6);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--color-text);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--color-bg-hover);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border);
 }
 
 .btn-danger {
   background: var(--color-error);
-  color: var(--color-warm-100);
+  color: var(--color-warp-100);
   border-color: var(--color-error);
 }
 
@@ -101,7 +100,7 @@
 
 .btn-success {
   background: var(--color-success);
-  color: var(--color-warm-950);
+  color: var(--color-warp-950);
   border-color: var(--color-success);
 }
 
@@ -151,7 +150,7 @@
   color: var(--color-text-secondary);
   text-decoration: none;
   font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
 }
 
 .app-header a:hover {
@@ -164,7 +163,7 @@
    ============================================================ */
 
 .upload-zone {
-  border: 1px dashed var(--color-border-strong);
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-control);
   padding: var(--space-8);
   display: flex;
@@ -259,7 +258,8 @@ textarea {
 select {
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239a9898' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  /* Stone Gray (#868584) arrow — --local-* exception for data URI */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23868584' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right var(--space-2) center;
   padding-right: var(--space-6);
@@ -277,7 +277,7 @@ select {
   transform: translateX(-50%) translateY(var(--space-2));
   background: var(--color-bg-panel);
   color: var(--color-text);
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   padding: var(--space-2) var(--space-4);
   font-family: var(--font-ui);
@@ -314,7 +314,7 @@ select {
   padding: var(--space-2) var(--space-4);
   font-family: var(--font-ui);
   font-size: var(--text-size-body);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   color: var(--color-text-secondary);
   cursor: pointer;
@@ -341,13 +341,13 @@ select {
 
 .theme-toggle {
   background: transparent;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   color: var(--color-text-secondary);
   cursor: pointer;
   font-family: var(--font-ui);
   font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
   padding: 4px var(--space-2);
   transition: color var(--transition-fast), background var(--transition-fast);
